@@ -103,7 +103,32 @@
   @media (min-width:900px){.nav-links{display:flex;}}
 
   /* hero */
-  .hero{padding:100px 0 80px;}
+  .hero{padding:100px 0 80px; position:relative; overflow:hidden; isolation:isolate;}
+  .hero .wrap{position:relative; z-index:1;}
+  .hero-bg{position:absolute; inset:0; z-index:0; pointer-events:none; perspective:700px;}
+  .hero-bg::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 45% 35% at 82% 88%, rgba(224,121,63,0.16), transparent 70%),
+      radial-gradient(ellipse 30% 20% at 20% 100%, rgba(224,121,63,0.07), transparent 70%);
+  }
+  .hero-mesh{
+    position:absolute; left:-60%; right:-60%; top:38%; height:170%;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='104'%3E%3Cpath d='M0 52L30 0H90L120 52L90 104H30Z M120 52H180' fill='none' stroke='%23e0793f' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size:180px 104px;
+    transform:rotateX(66deg); transform-origin:top center;
+    opacity:0.22;
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 18%, #000 45%, transparent 75%);
+            mask-image:linear-gradient(to bottom, transparent 0%, #000 18%, #000 45%, transparent 75%);
+    animation:mesh-drift 14s linear infinite;
+  }
+  .hero-bg::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(to right, var(--bg) 0%, transparent 22%, transparent 78%, var(--bg) 100%),
+               linear-gradient(to bottom, var(--bg) 0%, transparent 30%, transparent 85%, var(--bg) 100%);
+  }
+  @keyframes mesh-drift{to{background-position:0 104px;}}
+  @media (prefers-reduced-motion:reduce){.hero-mesh{animation:none;}}
   .hero-tag{
     font-family:'JetBrains Mono', monospace;
     font-size:13px; color:var(--ink-muted);
@@ -256,6 +281,7 @@
 
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"><div class="hero-mesh"></div></div>
     <div class="wrap">
       <div class="hero-tag">FULL-STACK UX/UI DESIGNER-DEVELOPER</div>
       <h1>No crew.<br><span class="accent-line">Just the work.</span></h1>
