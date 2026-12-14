@@ -37,9 +37,9 @@ nav button[aria-pressed=true]{background:linear-gradient(#f2d389,#b8873a);color:
 .read{border-radius:12px;padding:8px 12px;background:linear-gradient(#f6ead0,#e4cfa4);color:var(--ink);margin:0 4px;
  box-shadow:inset 0 2px 6px rgba(80,40,0,.45),0 0 0 3px #6e3818,0 0 0 5px #e2a874;font-family:"Courier Prime",Courier,monospace}
 .st{display:flex;justify-content:space-between;gap:8px;font:600 13px Inter,sans-serif;color:#7a5530}
-.txt{font-size:30px;font-weight:700;line-height:1.25;min-height:38px;white-space:nowrap;overflow:hidden;letter-spacing:.06em}
+.txt{font-size:38px;font-weight:700;line-height:1.2;min-height:46px;white-space:nowrap;overflow:hidden;letter-spacing:.06em}
 .txt .p{color:#a8885f}.txt .g{color:#1f7a3c}.txt .c{display:inline-block;width:.5em;border-bottom:3px solid var(--ink);animation:bl 1s steps(1) infinite}
-.txt:empty::before{content:"Tap the key for a dot, hold it for a dash";font:500 16px Inter,sans-serif;color:#9a7a55;letter-spacing:0}
+.txt:empty::before{content:"Tap the key for a dot, hold it for a dash";font:500 17px Inter,sans-serif;color:#9a7a55;letter-spacing:0}
 @keyframes bl{50%{opacity:0}}
 .msg{font:600 14px Inter,sans-serif;min-height:19px;color:#7a5530}.msg.ok{color:#1f7a3c}.msg.bad{color:#b3261e}
 .board{flex:1 1 auto;min-height:0;display:grid;place-items:center;padding:6px;border-radius:16px;
@@ -80,7 +80,7 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
 .row button{flex:1;height:44px;border:0;border-radius:10px;background:#dcc497;font:600 15px Inter;color:var(--ink)}
 .row button[aria-pressed=true]{background:#3a1a08;color:#f3dcb4}
 .note{color:#7a5530;font-size:14px;margin:10px 0 0}
-@media(max-height:680px){h1{font-size:18px}nav button{height:34px}.txt{font-size:24px;min-height:30px}.tools button{height:40px}}
+@media(max-height:680px){h1{font-size:18px}nav button{height:34px}.txt{font-size:30px;min-height:36px}.tools button{height:40px}}
 @media(prefers-reduced-motion:reduce){.txt .c{animation:none}.n{transition:none}}
 </style>
 </head>
@@ -215,7 +215,7 @@ function commit(){const ch=R[buf]||'?';const p=buf;buf='';bad=0;last=ON.has(p)?p
  paint();drawRead()}
 function drawRead(){const t=$('txt');const pend=buf?`<span class="p">${esc(R[buf]||'?')}</span>`:'';
  if(S.mode==='free')t.innerHTML=esc(S.text)+pend+((S.text||buf)?'<span class="c"></span>':'');
- else if(S.mode==='learn')t.innerHTML=`${Z(learn)} <span class="p" style="font-size:20px">${S.hint?pretty(M[learn]):''}</span>${buf?' → '+pend:''}`;
+ else if(S.mode==='learn')t.innerHTML=`${Z(learn)} <span class="p" style="font-size:24px">${S.hint?pretty(M[learn]):''}</span>${buf?' → '+pend:''}`;
  else{let h='';const w=dec.w;for(let k=0;k<w.length;k++)h+=w[k]===' '?' ':k<dec.i?`<span class="g">${w[k]}</span>`:'_';t.innerHTML=h+(buf?' → '+pend:'')}
  t.scrollLeft=t.scrollWidth}
 function flash(ok,txt){const m=$('msg');m.textContent=txt;m.className='msg '+(ok?'ok':'bad')}
