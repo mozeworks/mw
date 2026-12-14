@@ -85,19 +85,25 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
 .root{fill:#2a2c22;stroke:var(--trace);stroke-width:1.5}.root.on{fill:#f3e6c8;filter:url(#glow)}.root.r{fill:#ffb020;filter:url(#glow)}
 .sheet{position:fixed;inset:0;background:rgba(10,5,2,.75);display:none;align-items:flex-end;justify-content:center;z-index:5}
 .sheet.open{display:flex}
-.card{background:linear-gradient(#f6ead0,#e8d6ae);color:var(--ink);width:100%;max-width:520px;max-height:85%;overflow:auto;border-radius:22px 22px 0 0;
- padding:18px max(16px,env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom));border-top:5px solid #b5683a}
-.card h2{font:700 21px Cinzel,serif;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
-.card h2 button{height:44px;padding:0 16px;border:0;border-radius:10px;background:#3a1a08;color:#f3dcb4;font:600 15px Inter}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
-.grid button{border:0;background:#fffaf0;border-radius:9px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;
- font:700 18px "Courier Prime",monospace;color:var(--ink);min-height:44px;box-shadow:0 1px 0 #c9ab78}
-.grid button span{letter-spacing:.06em;color:#9a4a1e}
-.row{display:flex;gap:8px;align-items:center;margin:14px 0 4px;flex-wrap:wrap}
-.row label{font-weight:600;flex:1 1 100%}
-.row button{flex:1;height:44px;border:0;border-radius:10px;background:#dcc497;font:600 15px Inter;color:var(--ink)}
-.row button[aria-pressed=true]{background:#3a1a08;color:#f3dcb4}
-.note{color:#7a5530;font-size:14px;margin:10px 0 0}
+/* chart: a torn sheet of old paper, typewritten, with ink-stamped choices */
+.card{position:relative;color:#2b1a0c;width:100%;max-width:520px;max-height:85%;overflow:auto;font-family:"Courier Prime",Courier,monospace;
+ padding:26px max(18px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom));
+ background:var(--paper,none) 0 0/220px,radial-gradient(130% 90% at 50% 25%,#efdcae,#dfc287 62%,#b8915a 100%);
+ box-shadow:inset 0 0 50px rgba(90,50,10,.4),inset 0 -20px 30px rgba(80,45,10,.25);clip-path:var(--tear,none)}
+.card h2{font:700 22px Cinzel,serif;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;color:#3a1f0a;
+ border-bottom:1.5px solid rgba(70,40,12,.45);padding-bottom:8px}
+.card h2 button{height:44px;padding:0 16px;border:2px solid rgba(110,30,15,.75);border-radius:6px;background:transparent;color:rgba(110,30,15,.85);
+ font:700 15px Cinzel,serif;letter-spacing:.06em;transform:rotate(-3deg);box-shadow:inset 0 0 0 1px rgba(110,30,15,.25)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px 8px}
+.grid button{border:0;border-bottom:1px dashed rgba(80,50,18,.35);background:transparent;border-radius:0;padding:8px 4px;display:flex;justify-content:space-between;align-items:center;
+ font:700 20px "Courier Prime",monospace;color:#2b1a0c;min-height:44px}
+.grid button:active{background:rgba(120,70,20,.12)}
+.grid button span{letter-spacing:.04em;color:#7e3414;font-size:18px}
+.row{display:flex;gap:8px;align-items:center;margin:16px 0 4px;flex-wrap:wrap}
+.row label{font:700 15px Cinzel,serif;color:#3a1f0a;flex:1 1 100%}
+.row button{flex:1;height:44px;border:1.5px solid rgba(70,40,12,.55);border-radius:4px;background:rgba(255,245,215,.2);font:700 16px "Courier Prime",monospace;color:#3a1f0a}
+.row button[aria-pressed=true]{background:rgba(60,30,8,.85);color:#efdcae;border-color:rgba(40,18,4,.9);box-shadow:inset 0 0 6px rgba(0,0,0,.5)}
+.note{color:#5e3d1c;font:italic 15px/1.45 "Courier Prime",monospace;margin:14px 0 0}
 @media(max-height:680px){h1{font-size:18px}nav button{height:34px}.txt{font-size:35px;min-height:40px}.tools button{height:40px}}
 @media(prefers-reduced-motion:reduce){.txt .c{animation:none}.n{transition:none}}
 </style>
@@ -259,7 +265,7 @@ function setMode(m){S.mode=m;buf='';last='';bad=0;clearTimeout(timer);clearTimeo
  if(f){score();drawRead();paint()}else if(m==='learn')newLetter();else newWord();save()}
 
 /* sheet */
-$('grid').innerHTML=Object.entries(M).map(([k,v])=>`<button data-c="${k.replace(/&/g,'&amp;')}">${esc(k)}<span>${pretty(v)}</span></button>`).join('');
+$('grid').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890?!.'].map(k=>[k,M[k]]).map(([k,v])=>`<button data-c="${k.replace(/&/g,'&amp;')}">${esc(k)}<span>${pretty(v)}</span></button>`).join('');
 function drawSet(){document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.gap));
  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===S.sound));
  document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===S.hint))}
@@ -333,6 +339,9 @@ function paper(){const k=Math.min(2,window.devicePixelRatio||1),N=Math.round(220
  for(let i=0;i<500;i++){g.fillStyle=`rgba(90,55,20,${.04+rnd()*.1})`;g.fillRect(rnd()*N,rnd()*N,k,k)}
  cv.toBlob(b=>{if(b)document.documentElement.style.setProperty('--paper',`url(${URL.createObjectURL(b)})`)},'image/png')}
 try{paper()}catch(e){}
+{let a=4242;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const pts=[];for(let x=0;x<=100;x+=1.5+rnd()*2.5)pts.push(`${Math.min(100,x).toFixed(1)}% ${(2+rnd()*9).toFixed(1)}px`);pts.push('100% 6px','100% 100%','0% 100%');
+ document.documentElement.style.setProperty('--tear',`polygon(${pts.join(',')})`)}
 const reWear=()=>{try{wear(document.querySelector('.dev'),'--wear',1917,1);wear(document.querySelector('.board'),'--wear2',1944,.5)}catch(e){}};
 reWear();let wt=0;window.addEventListener('resize',()=>{clearTimeout(wt);wt=setTimeout(reWear,400)});
 const start=d=>{if(d&&d.text!=null){S.text=d.text;S.streak=d.streak||0;S.mode=d.mode||S.mode}setMode(S.mode)};
