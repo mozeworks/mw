@@ -164,8 +164,8 @@ window.claude?.hot?.snapshot?.(()=>({mode:S.mode,text:S.text,streak:S.streak}));
  <rect x="-16" y="-4" width="402" height="462" rx="16" fill="url(#pcb)" stroke="#c9a65e" stroke-width="2"/>
  ${lines}<path class="tr" d="M${rx} ${ry-6}L${rx-9} ${ry-24}M${rx} ${ry-6}L${rx+9} ${ry-24}M${rx} ${ry-6}L${rx} ${ry-24}M${rx-6} ${ry-24}a6 4 0 0 0 12 0"/>
  ${nodes}<circle class="root" id="nroot" cx="${rx}" cy="${ry}" r="5"/>${labels}
- <circle cx="232" cy="438" r="6" class="n d on"/><text class="lb" x="244" y="438" style="font-size:12px;text-anchor:start;fill:#8a7444">dot</text>
- <rect x="318" y="432" width="20" height="11" rx="2" class="n h on"/><text class="lb" x="312" y="438" style="font-size:12px;text-anchor:end;fill:#8a7444">dash</text>`}
+ <circle cx="265" cy="438" r="6" class="n d on"/><text class="lb" x="277" y="438" style="font-size:12px;text-anchor:start;fill:#8a7444">dot</text>
+ <rect x="351" y="432" width="20" height="11" rx="2" class="n h on"/><text class="lb" x="345" y="438" style="font-size:12px;text-anchor:end;fill:#8a7444">dash</text>`}
 const NODES=[...document.querySelectorAll('#svg [data-c]')];
 const target=()=>S.hint?(S.mode==='learn'?learn:S.mode==='decode'&&dec?dec.w[dec.i]:null):null;
 function paint(){const tg=target();const tc=tg&&M[tg]||'';const cur=buf||last;
