@@ -30,10 +30,15 @@ body{background:radial-gradient(circle at 50% 30%,#2a1a10,var(--bg));color:var(-
 @media(min-width:521px){.dev{border-radius:34px;height:calc(100% - 32px);margin-top:16px}}
 header{display:flex;align-items:center;justify-content:center;padding-top:6px}
 h1{font:700 21px/1.05 Cinzel,Georgia,serif;margin:0;color:#3b1c08;text-shadow:0 1px 0 rgba(255,220,180,.6);letter-spacing:.06em}
-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;
- background:linear-gradient(#5a2c12,#3d1d0a);box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 1px 0 rgba(255,220,180,.5)}
-nav button{height:38px;border:0;border-radius:9px;background:transparent;color:#e9c79a;font:600 15px Inter,sans-serif}
-nav button[aria-pressed=true]{background:linear-gradient(#f2d389,#b8873a);color:var(--ink);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+/* aged metal plates: shared scratch tile over bronze, engraved lettering */
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;border-radius:10px;
+ background:var(--tile,none) 0 0/180px,linear-gradient(#3a200c,#24130a);
+ box-shadow:inset 0 3px 6px rgba(0,0,0,.75),inset 0 -1px 0 rgba(255,210,150,.15),0 0 0 2px #2a1406,0 0 0 3px rgba(255,205,150,.3)}
+nav button{height:38px;border:0;border-radius:7px;background:transparent;color:#b9945c;font:700 15px Cinzel,Georgia,serif;letter-spacing:.04em;
+ text-shadow:0 -1px 0 rgba(0,0,0,.8),0 1px 0 rgba(255,215,160,.15)}
+nav button[aria-pressed=true]{color:#3a2108;text-shadow:0 1px 0 rgba(255,240,200,.55),0 -1px 0 rgba(60,30,5,.4);
+ background:var(--tile,none) 30px 10px/180px,radial-gradient(120% 140% at 40% 20%,#e8cf8e,#b88a45 55%,#7d5524);
+ box-shadow:inset 0 1px 0 rgba(255,245,210,.7),inset 0 -2px 3px rgba(60,30,5,.5),0 1px 2px rgba(0,0,0,.6)}
 .read{border-radius:12px;padding:8px 12px;background:linear-gradient(#f6ead0,#e4cfa4);color:var(--ink);margin:0 4px;
  box-shadow:inset 0 2px 6px rgba(80,40,0,.45),0 0 0 3px #6e3818,0 0 0 5px #e2a874;font-family:"Courier Prime",Courier,monospace}
 .st{display:flex;justify-content:space-between;gap:8px;font:600 13px Inter,sans-serif;color:#7a5530}
@@ -46,9 +51,16 @@ nav button[aria-pressed=true]{background:linear-gradient(#f2d389,#b8873a);color:
  background:var(--wear2,none) 0 0/100% 100% no-repeat,linear-gradient(145deg,#e2b27a,#86481f);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 1px 0 #ffd9ad}
 .board svg{width:100%;height:100%;display:block}
 .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.tools button{height:44px;border:0;border-radius:10px;color:#f3dcb4;font:600 14px Inter,sans-serif;
- background:linear-gradient(#5d2e12,#3a1a08);box-shadow:inset 0 1px 0 rgba(255,200,150,.35),0 2px 0 #2a1205}
-.tools button:disabled{opacity:.4}
+.tools button{position:relative;height:44px;border:0;border-radius:6px;color:#e3c88f;font:700 13px Cinzel,Georgia,serif;letter-spacing:.02em;
+ text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,215,160,.2);
+ background:var(--tile,none) 0 0/180px,radial-gradient(130% 120% at 35% 15%,#8a6230,#5a3a17 50%,#33200c);
+ box-shadow:inset 0 1px 0 rgba(255,220,160,.4),inset 0 -2px 4px rgba(0,0,0,.55),inset 0 0 0 1px rgba(30,14,3,.5),
+  0 0 0 2px #2a1406,0 0 0 3px rgba(255,205,150,.28),0 3px 5px rgba(0,0,0,.45)}
+.tools button::before,.tools button::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#f3d9a0,#9c6c30 60%,#3d230b);box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.tools button::before{left:5px}.tools button::after{right:5px}
+.tools button:active{transform:translateY(1px);box-shadow:inset 0 3px 6px rgba(0,0,0,.7),inset 0 0 0 1px rgba(30,14,3,.5),0 0 0 2px #2a1406,0 0 0 3px rgba(255,205,150,.2),0 1px 2px rgba(0,0,0,.4)}
+.tools button:disabled{opacity:.45}
 .pad{flex:none;display:grid;place-items:center;padding:10px 0 max(30px,calc(env(safe-area-inset-bottom) + 18px))}
 .key{--gl:transparent;width:96px;height:96px;border-radius:50%;border:0;touch-action:none;transition:transform .06s,box-shadow .06s;
  background:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 55%,rgba(60,30,5,.35) 100%),linear-gradient(165deg,#6e4612 0%,#b8873a 38%,#e9c97f 78%,#fff0c2 100%);
@@ -297,6 +309,15 @@ function wear(el,prop,seed,dense){const r0=el.getBoundingClientRect();const k=Ma
  /* tiny pits */
  for(let i=0;i<700*dense;i++){g.fillStyle=rnd()<.6?`rgba(35,15,3,${.15+rnd()*.3})`:`rgba(255,235,195,${.15+rnd()*.25})`;g.fillRect(rnd()*W,rnd()*H,k*(rnd()<.8?1:2),k)}
  cv.toBlob(b=>{if(b)el.style.setProperty(prop,`url(${URL.createObjectURL(b)})`)},'image/png')}
+function tile(){const k=Math.min(2,window.devicePixelRatio||1),N=Math.round(180*k);const cv=document.createElement('canvas');cv.width=cv.height=N;
+ const g=cv.getContext('2d');if(!g)return;let a=77;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ for(let i=0;i<14;i++){const x=rnd()*N,y=rnd()*N,rr=(10+rnd()*30)*k,q=g.createRadialGradient(x,y,0,x,y,rr);q.addColorStop(0,rnd()<.4?'rgba(70,110,85,.18)':'rgba(20,8,2,.25)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(x-rr,y-rr,rr*2,rr*2)}
+ for(let i=0;i<140;i++){const x=rnd()*N,y=rnd()*N,ang=(i%2?.3:2.2)+(rnd()-.5)*.6,len=(4+rnd()**2*50)*k;g.lineWidth=(.4+rnd()*.6)*k;
+  g.strokeStyle=`rgba(255,232,190,${.1+rnd()*.22})`;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(ang)*len,y+Math.sin(ang)*len);g.stroke();
+  g.strokeStyle=`rgba(20,8,2,${.15+rnd()*.2})`;g.beginPath();g.moveTo(x+k*.7,y+k*.7);g.lineTo(x+Math.cos(ang)*len+k*.7,y+Math.sin(ang)*len+k*.7);g.stroke()}
+ for(let i=0;i<220;i++){g.fillStyle=rnd()<.6?`rgba(20,8,2,${.2+rnd()*.3})`:`rgba(255,230,190,${.12+rnd()*.2})`;g.fillRect(rnd()*N,rnd()*N,k,k)}
+ cv.toBlob(b=>{if(b)document.documentElement.style.setProperty('--tile',`url(${URL.createObjectURL(b)})`)},'image/png')}
+try{tile()}catch(e){}
 const reWear=()=>{try{wear(document.querySelector('.dev'),'--wear',1917,1);wear(document.querySelector('.board'),'--wear2',1944,.5)}catch(e){}};
 reWear();let wt=0;window.addEventListener('resize',()=>{clearTimeout(wt);wt=setTimeout(reWear,400)});
 const start=d=>{if(d&&d.text!=null){S.text=d.text;S.streak=d.streak||0;S.mode=d.mode||S.mode}setMode(S.mode)};
