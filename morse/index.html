@@ -54,6 +54,8 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
 .tr{stroke:var(--trace);stroke-width:2.4;fill:none;stroke-linecap:round}
 .n{fill:var(--off);stroke:#4b4a2c;stroke-width:1.5;transition:fill .12s}
 .lb{fill:var(--trace);font:600 15px Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+.lb.num{fill:#ff9d5c;font-weight:700}
+.n[data-num]{stroke:#e0763a;stroke-width:2}
 .d.t{fill:#4f8a55}.d.on{fill:var(--grn);filter:url(#glow)}
 .h.t{fill:#93413a}.h.on{fill:var(--red);filter:url(#glow)}
 .n.rt{stroke:#ffd35a;stroke-width:2.5}.n.r{stroke:#fff0a0;stroke-width:3.5;fill:#d8cc90}
@@ -90,7 +92,7 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
   <button data-m="learn" aria-pressed="false">Learn</button>
   <button data-m="decode" aria-pressed="false">Decode</button>
  </nav>
- <section class="board"><svg id="svg" viewBox="0 0 370 490" preserveAspectRatio="xMidYMid meet" aria-label="Morse tree board"></svg></section>
+ <section class="board"><svg id="svg" viewBox="-18 -6 406 510" preserveAspectRatio="xMidYMid meet" aria-label="Morse tree board"></svg></section>
  <div class="tools">
   <button id="bSpace">Space</button>
   <button id="bDel">Delete</button>
@@ -142,16 +144,16 @@ window.claude?.hot?.snapshot?.(()=>({mode:S.mode,text:S.text,streak:S.streak}));
 {const code=Object.fromEntries(Object.keys(P).map(k=>[CODE(k),k]));
  const pos=c=>c===''?ROOT:P[code[c]];
  let lines='',nodes='',labels='',i=0;
- for(const k in P){const c=CODE(k),[x,y,dx,dy]=P[k],[px,py]=pos(c.slice(0,-1)),id='n'+(i++);
+ for(const k in P){const c=CODE(k),[x,y,dx,dy]=P[k],[px,py]=pos(c.slice(0,-1)),id='n'+(i++)+(/\d/.test(k)?'" data-num="1':'');
   lines+=`<path class="tr" d="M${px} ${py}L${x} ${py}L${x} ${y}"/>`;
   nodes+=c.endsWith('.')?`<circle class="n d" id="${id}" data-c="${c}" cx="${x}" cy="${y}" r="10.5"/>`
    :py!==y?`<rect class="n h" id="${id}" data-c="${c}" x="${x-6.5}" y="${y-13}" width="13" height="26" rx="2"/>`
    :`<rect class="n h" id="${id}" data-c="${c}" x="${x-13}" y="${y-6.5}" width="26" height="13" rx="2"/>`;
-  if(!BL[k])labels+=`<text class="lb" x="${x+dx}" y="${y+dy}">${k}</text>`}
+  if(!BL[k])labels+=`<text class="lb${/\d/.test(k)?' num':''}" x="${x+dx}" y="${y+dy}">${k}</text>`}
  const [rx,ry]=ROOT;
  $('svg').innerHTML=`<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2128"/><stop offset="1" stop-color="#0f1115"/></linearGradient></defs>
- <rect x="2" y="2" width="366" height="486" rx="14" fill="url(#pcb)" stroke="#c9a65e" stroke-width="2"/>
+ <rect x="-16" y="-4" width="402" height="506" rx="16" fill="url(#pcb)" stroke="#c9a65e" stroke-width="2"/>
  ${lines}<path class="tr" d="M${rx} ${ry-6}L${rx-9} ${ry-24}M${rx} ${ry-6}L${rx+9} ${ry-24}M${rx} ${ry-6}L${rx} ${ry-24}M${rx-6} ${ry-24}a6 4 0 0 0 12 0"/>
  ${nodes}<circle class="root" id="nroot" cx="${rx}" cy="${ry}" r="5"/>${labels}
  <circle cx="232" cy="468" r="6" class="n d on"/><text class="lb" x="244" y="468" style="font-size:12px;text-anchor:start;fill:#8a7444">dot</text>
