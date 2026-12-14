@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Morse pocket trainer</title>
-<meta name="claude:search" content="A copper steampunk Morse code trainer for phones, built around a lit tree board where dots step right and dashes step down or left. Tap the single concave brass key at the bottom center for a dot or hold it for a dash; round dot lights glow green and dash bars glow red as you trace your path to a letter, and gold rings mark targets. A readout at the top shows the decoded text as you type, with free typing, a letter drill and a decode-the-message challenge.">
+<meta name="claude:search" content="A copper steampunk Morse code trainer for phones, built around a lit tree board where dots step right and dashes step down or left. Tap the single concave brass key at the bottom center for a dot or hold it for a dash; round dot lights glow green and dash bars glow red as you trace your path to a letter or number, and gold rings mark targets. A readout at the top shows the decoded text as you type, with free typing, a letter drill and a decode-the-message challenge.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Courier+Prime:wght@700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
@@ -90,7 +90,7 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
   <button data-m="learn" aria-pressed="false">Learn</button>
   <button data-m="decode" aria-pressed="false">Decode</button>
  </nav>
- <section class="board"><svg id="svg" viewBox="0 0 330 420" preserveAspectRatio="xMidYMid meet" aria-label="Morse tree board"></svg></section>
+ <section class="board"><svg id="svg" viewBox="0 0 370 490" preserveAspectRatio="xMidYMid meet" aria-label="Morse tree board"></svg></section>
  <div class="tools">
   <button id="bSpace">Space</button>
   <button id="bDel">Delete</button>
@@ -116,12 +116,17 @@ const M={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..'
 '1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.','0':'-----','?':'..--..','!':'-.-.--','.':'.-.-.-'};
 const R=Object.fromEntries(Object.entries(M).map(([k,v])=>[v,k]));
 const PRE=new Set(['']);for(const v of Object.values(M))for(let i=1;i<=v.length;i++)PRE.add(v.slice(0,i));
-const P={O:[37,40,0,-20],M:[83,40,0,-20],T:[130,40,0,-20],E:[192,40,0,-20],I:[227,40,0,-20],S:[260,40,0,-20],H:[297,40,0,-20],
-G:[83,110,19,0],Q:[37,110,0,19],Z:[83,160,19,0],U:[227,110,-19,0],F:[227,160,19,0],V:[260,110,17,0],
-N:[130,210,19,0],K:[83,210,0,-18],Y:[37,210,0,-18],C:[83,260,19,0],A:[192,210,-20,0],R:[227,210,0,19],L:[262,210,19,0],
-D:[130,310,19,0],X:[83,310,-23,0],B:[130,362,-19,0],W:[192,310,-21,0],P:[227,310,19,0],J:[192,362,19,0]};
-const ROOT=[160,40];
-const ORDER='ETAINMSODRUKGWHLFCPBYVXQZJ';
+const BL={'..--':1,'---.':1,'----':1};
+const P={O:[62,40,0,-20],M:[108,40,0,-20],T:[155,40,0,-20],E:[217,40,0,-20],I:[252,40,0,-20],S:[285,40,0,-20],H:[322,40,0,-20],'5':[357,40,0,-20],
+G:[108,110,19,0],Q:[62,110,0,19],Z:[108,160,19,0],'7':[70,160,-18,0],U:[252,110,-19,0],F:[252,160,-19,0],V:[285,110,17,0],'3':[285,160,17,0],'4':[322,100,17,0],
+'..--':[268,185],'2':[318,185,21,0],
+N:[155,210,19,0],K:[108,210,0,-18],Y:[62,210,0,-18],C:[108,260,19,0],A:[217,210,-20,0],R:[252,210,0,19],L:[287,210,19,0],
+D:[155,310,19,0],X:[108,310,-23,0],B:[155,362,-19,0],'6':[155,410,19,0],W:[217,310,-21,0],P:[252,310,19,0],J:[217,362,19,0],'1':[217,412,19,0],
+'---.':[26,410],'8':[60,410,18,0],'----':[12,440],'9':[45,440,18,0],'0':[12,472,17,0]};
+const CODE=k=>BL[k]?k:M[k];
+const ON=new Set(Object.keys(P).map(CODE));
+const ROOT=[185,40];
+const ORDER='ETAINMSODRUKGWHLFCPBYVXQZJ1234567890';
 const WORDS=['SOS','HELLO','MORSE','CODE','RADIO','SIGNAL','PING','STAR','HI','LOVE','SPARK','BEEP','ROGER','OVER','QUIZ','DOT','DASH','WAVE','MOON','GEAR','STEAM','BRASS','CODE IS FUN','HELLO WORLD','SEND HELP','I SEE YOU','NICE WORK','FULL STEAM'];
 const pretty=p=>p.replace(/\./g,'·').replace(/-/g,'—');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -134,29 +139,30 @@ const save=()=>{try{localStorage.setItem('morse-pocket',JSON.stringify({gap:S.ga
 window.claude?.hot?.snapshot?.(()=>({mode:S.mode,text:S.text,streak:S.streak}));
 
 /* board */
-{const code=Object.fromEntries(Object.keys(P).map(k=>[M[k],k]));
+{const code=Object.fromEntries(Object.keys(P).map(k=>[CODE(k),k]));
  const pos=c=>c===''?ROOT:P[code[c]];
- let lines='',nodes='',labels='';
- for(const k in P){const c=M[k],[x,y,dx,dy]=P[k],[px,py]=pos(c.slice(0,-1));
+ let lines='',nodes='',labels='',i=0;
+ for(const k in P){const c=CODE(k),[x,y,dx,dy]=P[k],[px,py]=pos(c.slice(0,-1)),id='n'+(i++);
   lines+=`<path class="tr" d="M${px} ${py}L${x} ${py}L${x} ${y}"/>`;
-  nodes+=c.endsWith('.')?`<circle class="n d" id="n${k}" cx="${x}" cy="${y}" r="10.5"/>`
-   :px===x?`<rect class="n h" id="n${k}" x="${x-6.5}" y="${y-13}" width="13" height="26" rx="2"/>`
-   :`<rect class="n h" id="n${k}" x="${x-13}" y="${y-6.5}" width="26" height="13" rx="2"/>`;
-  labels+=`<text class="lb" x="${x+dx}" y="${y+dy}">${k}</text>`}
+  nodes+=c.endsWith('.')?`<circle class="n d" id="${id}" data-c="${c}" cx="${x}" cy="${y}" r="10.5"/>`
+   :py!==y?`<rect class="n h" id="${id}" data-c="${c}" x="${x-6.5}" y="${y-13}" width="13" height="26" rx="2"/>`
+   :`<rect class="n h" id="${id}" data-c="${c}" x="${x-13}" y="${y-6.5}" width="26" height="13" rx="2"/>`;
+  if(!BL[k])labels+=`<text class="lb" x="${x+dx}" y="${y+dy}">${k}</text>`}
  const [rx,ry]=ROOT;
  $('svg').innerHTML=`<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2128"/><stop offset="1" stop-color="#0f1115"/></linearGradient></defs>
- <rect x="2" y="2" width="326" height="416" rx="14" fill="url(#pcb)" stroke="#c9a65e" stroke-width="2"/>
+ <rect x="2" y="2" width="366" height="486" rx="14" fill="url(#pcb)" stroke="#c9a65e" stroke-width="2"/>
  ${lines}<path class="tr" d="M${rx} ${ry-6}L${rx-9} ${ry-24}M${rx} ${ry-6}L${rx+9} ${ry-24}M${rx} ${ry-6}L${rx} ${ry-24}M${rx-6} ${ry-24}a6 4 0 0 0 12 0"/>
  ${nodes}<circle class="root" id="nroot" cx="${rx}" cy="${ry}" r="5"/>${labels}
- <circle cx="44" cy="398" r="6" class="n d on"/><text class="lb" x="56" y="398" style="font-size:12px;text-anchor:start;fill:#8a7444">dot</text>
- <rect x="262" y="392" width="20" height="11" rx="2" class="n h on"/><text class="lb" x="256" y="398" style="font-size:12px;text-anchor:end;fill:#8a7444">dash</text>`}
+ <circle cx="232" cy="468" r="6" class="n d on"/><text class="lb" x="244" y="468" style="font-size:12px;text-anchor:start;fill:#8a7444">dot</text>
+ <rect x="318" y="462" width="20" height="11" rx="2" class="n h on"/><text class="lb" x="312" y="468" style="font-size:12px;text-anchor:end;fill:#8a7444">dash</text>`}
+const NODES=[...document.querySelectorAll('#svg [data-c]')];
 const target=()=>S.hint?(S.mode==='learn'?learn:S.mode==='decode'&&dec?dec.w[dec.i]:null):null;
 function paint(){const tg=target();const tc=tg&&M[tg]||'';const cur=buf||last;
- for(const k in P){const c=M[k];let cl='n '+(c.endsWith('.')?'d':'h');
+ for(const el of NODES){const c=el.dataset.c;let cl='n '+(c.endsWith('.')?'d':'h');
   if(cur&&cur.startsWith(c))cl+=c===cur?' on':' t';
   else if(tc&&tc.startsWith(c))cl+=c===tc?' r':' rt';
-  $('n'+k).setAttribute('class',cl)}
+  el.setAttribute('class',cl)}
  $('nroot').setAttribute('class','root'+(bad?' r':(!cur?' on':'')))}
 
 /* sound */
@@ -185,7 +191,7 @@ function playText(t){if(!t)return;const c=ac();const u=U()/1000;let at=c?c.curre
 function key(s,snd=1){if(snd)beep(s);clearTimeout(timer);clearTimeout(wtimer);clearTimeout(lastT);last='';
  if(buf.length>=6)buf='';buf+=s;bad=PRE.has(buf)?0:1;if(bad)flash(false,'No letter down that path');else if($('msg').textContent==='No letter down that path')flash(true,'');
  timer=setTimeout(commit,S.gap);paint();drawRead()}
-function commit(){const ch=R[buf]||'?';const p=buf;buf='';bad=0;last=P[ch]?p:'';clearTimeout(lastT);lastT=setTimeout(()=>{last='';paint()},S.gap*1.2);
+function commit(){const ch=R[buf]||'?';const p=buf;buf='';bad=0;last=ON.has(p)?p:'';clearTimeout(lastT);lastT=setTimeout(()=>{last='';paint()},S.gap*1.2);
  if(S.mode==='free'){S.text=(S.text+ch).slice(-400);wtimer=setTimeout(()=>{if(S.text&&!S.text.endsWith(' ')){S.text+=' ';drawRead();save()}},S.gap*2.5);save()}
  else if(S.mode==='learn')checkLearn(ch,p);else checkDec(ch,p);
  paint();drawRead()}
@@ -195,11 +201,11 @@ function drawRead(){const t=$('txt');const pend=buf?`<span class="p">${esc(R[buf
  else{let h='';const w=dec.w;for(let k=0;k<w.length;k++)h+=w[k]===' '?' ':k<dec.i?`<span class="g">${w[k]}</span>`:'_';t.innerHTML=h+(buf?' → '+pend:'')}
  t.scrollLeft=t.scrollWidth}
 function flash(ok,txt){const m=$('msg');m.textContent=txt;m.className='msg '+(ok?'ok':'bad')}
-function score(){$('score').textContent=S.mode==='learn'?`Streak ${S.streak} · best ${S.best} · ${Math.min(26,S.lvl+3)} letters`:S.mode==='decode'?`Decoded ${S.solved}`:''}
+function score(){$('score').textContent=S.mode==='learn'?`Streak ${S.streak} · best ${S.best} · ${Math.min(36,S.lvl+3)} letters`:S.mode==='decode'?`Decoded ${S.solved}`:''}
 
 /* learn */
-function newLetter(){const pool=ORDER.slice(0,Math.min(26,S.lvl+3));let c;do{c=pool[Math.floor(Math.random()*pool.length)]}while(c===learn&&pool.length>1);learn=c;score();drawRead();paint()}
-function checkLearn(ch,p){if(ch===learn){S.streak++;S.best=Math.max(S.best,S.streak);if(S.streak%5===0&&S.lvl<23)S.lvl++;flash(true,'Correct!');save();setTimeout(newLetter,450)}
+function newLetter(){const pool=ORDER.slice(0,Math.min(36,S.lvl+3));let c;do{c=pool[Math.floor(Math.random()*pool.length)]}while(c===learn&&pool.length>1);learn=c;score();drawRead();paint()}
+function checkLearn(ch,p){if(ch===learn){S.streak++;S.best=Math.max(S.best,S.streak);if(S.streak%5===0&&S.lvl<33)S.lvl++;flash(true,'Correct!');save();setTimeout(newLetter,450)}
  else{S.streak=0;flash(false,`That was ${ch==='?'?pretty(p):ch}. ${learn} is ${pretty(M[learn])}`);score()}}
 
 /* decode */
