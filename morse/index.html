@@ -125,12 +125,12 @@ const M={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..'
 const R=Object.fromEntries(Object.entries(M).map(([k,v])=>[v,k]));
 const PRE=new Set(['']);for(const v of Object.values(M))for(let i=1;i<=v.length;i++)PRE.add(v.slice(0,i));
 const BL={'..--':1,'---.':1,'----':1};
-const P={O:[62,40,0,-20],M:[108,40,0,-20],T:[155,40,0,-20],E:[217,40,0,-20],I:[252,40,0,-20],S:[285,40,0,-20],H:[322,40,0,-20],'5':[357,40,0,-20],
+const P={O:[62,40,0,-20],M:[108,40,0,-20],T:[148,40,0,-20],E:[217,40,0,-20],I:[252,40,0,-20],S:[285,40,0,-20],H:[322,40,0,-20],'5':[357,40,0,-20],
 G:[108,110,19,0],Q:[62,110,0,19],Z:[108,160,19,0],'7':[70,160,-18,0],U:[252,110,-19,0],F:[252,160,-19,0],V:[285,110,17,0],'3':[285,160,17,0],'4':[322,100,17,0],
 '..--':[268,195],'2':[318,195,21,0],
-N:[155,240,19,0],K:[108,240,0,-18],Y:[62,240,0,-18],C:[108,282,19,0],A:[217,240,-20,0],R:[252,240,0,19],L:[287,240,19,0],
-D:[155,325,19,0],X:[108,325,-23,0],B:[155,370,-19,0],'6':[155,412,19,0],W:[217,325,-21,0],P:[252,325,19,0],J:[217,370,19,0],'1':[217,414,19,0],
-'---.':[26,360],'8':[60,360,18,0],'----':[12,392],'9':[45,392,18,0],'0':[12,424,17,0]};
+N:[148,240,19,0],K:[108,240,0,-18],Y:[62,240,0,-18],C:[108,282,19,0],A:[217,240,-20,0],R:[252,240,0,19],L:[287,240,19,0],
+D:[148,325,19,0],X:[108,325,-23,0],B:[148,370,-19,0],'6':[148,412,19,0],W:[217,325,-21,0],P:[252,325,19,0],J:[217,370,19,0],'1':[217,414,19,0],
+'---.':[31,360],'8':[66,360,18,0],'----':[12,392],'9':[45,392,18,0],'0':[12,430,17,0]};
 const CODE=k=>BL[k]?k:M[k];
 const ON=new Set(Object.keys(P).map(CODE));
 const ROOT=[185,40];
@@ -154,10 +154,10 @@ window.claude?.hot?.snapshot?.(()=>({mode:S.mode,text:S.text,streak:S.streak}));
  let lines='',nodes='',labels='',i=0;
  for(const k in P){const c=CODE(k),[x,y,dx,dy]=P[k],[px,py]=pos(c.slice(0,-1)),id='n'+(i++)+(/\d/.test(k)?'" data-num="1':'');
   lines+=`<path class="tr" d="M${px} ${py}L${x} ${py}L${x} ${y}"/>`;
-  nodes+=c.endsWith('.')?`<circle class="n d" id="${id}" data-c="${c}" cx="${x}" cy="${y}" r="10.5"/>`
-   :py!==y?`<rect class="n h" id="${id}" data-c="${c}" x="${x-6.5}" y="${y-13}" width="13" height="26" rx="2"/>`
-   :`<rect class="n h" id="${id}" data-c="${c}" x="${x-13}" y="${y-6.5}" width="26" height="13" rx="2"/>`;
-  if(!BL[k])labels+=`<text class="lb${/\d/.test(k)?' num':''}" x="${x+dx}" y="${y+dy}">${Z(k)}</text>`}
+  nodes+=c.endsWith('.')?`<circle class="n d" id="${id}" data-c="${c}" cx="${x}" cy="${y}" r="12.5"/>`
+   :py!==y?`<rect class="n h" id="${id}" data-c="${c}" x="${x-7.5}" y="${y-15}" width="15" height="30" rx="2.5"/>`
+   :`<rect class="n h" id="${id}" data-c="${c}" x="${x-15}" y="${y-7.5}" width="30" height="15" rx="2.5"/>`;
+  if(!BL[k])labels+=`<text class="lb${/\d/.test(k)?' num':''}" x="${x+dx*1.15}" y="${y+dy*1.15}">${Z(k)}</text>`}
  const [rx,ry]=ROOT;
  $('svg').innerHTML=`<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2128"/><stop offset="1" stop-color="#0f1115"/></linearGradient></defs>
