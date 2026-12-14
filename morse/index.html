@@ -23,13 +23,13 @@ body{background:radial-gradient(circle at 50% 30%,#2a1a10,var(--bg));color:var(-
  box-shadow:0 0 0 2px rgba(40,18,4,.55),0 0 0 3px rgba(255,214,160,.35),1px 2px 3px rgba(0,0,0,.5)}
 .scr::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:3px;margin-top:-1.5px;border-radius:1px;
  background:#2e1606;box-shadow:0 1px 0 rgba(255,230,190,.55);transform:rotate(var(--a))}
-.scr.tl{top:max(16px,calc(env(safe-area-inset-top) + 4px));left:max(22px,calc(env(safe-area-inset-left) + 8px))}
-.scr.tr{top:max(16px,calc(env(safe-area-inset-top) + 4px));right:max(22px,calc(env(safe-area-inset-right) + 8px))}
+.scr.tl{top:calc(max(12px,env(safe-area-inset-top)) + 10px);left:max(28px,calc(env(safe-area-inset-left) + 14px))}
+.scr.tr{top:calc(max(12px,env(safe-area-inset-top)) + 10px);right:max(28px,calc(env(safe-area-inset-right) + 14px))}
 .scr.bl{bottom:max(22px,calc(env(safe-area-inset-bottom) + 8px));left:max(22px,calc(env(safe-area-inset-left) + 8px))}
 .scr.br{bottom:max(22px,calc(env(safe-area-inset-bottom) + 8px));right:max(22px,calc(env(safe-area-inset-right) + 8px))}
 @media(min-width:521px){.dev{border-radius:34px;height:calc(100% - 32px);margin-top:16px}}
 /* title: engraved brass nameplate, pinned at both ends, with small flourishes either side */
-header{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 34px 0}
+header{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 56px 0}
 header::before,header::after{content:"";flex:1;max-width:46px;height:7px;
  background:radial-gradient(circle,#3b1c08 0 2.2px,transparent 2.6px) center/7px 7px no-repeat,
   linear-gradient(rgba(59,28,8,0) 3px,rgba(59,28,8,.75) 3px 4px,rgba(255,220,170,.4) 4px 5px,rgba(59,28,8,0) 5px)}
@@ -97,11 +97,11 @@ nav button[aria-pressed=true]::before{background:radial-gradient(circle at 35% 3
 .tools button::before{left:5px}.tools button::after{right:5px}
 .tools button:active{transform:translateY(1px);box-shadow:inset 0 3px 6px rgba(0,0,0,.7),inset 0 0 0 1px rgba(30,14,3,.5),0 0 0 2px #2a1406,0 0 0 3px rgba(255,205,150,.2),0 1px 2px rgba(0,0,0,.4)}
 .tools button:disabled{opacity:.45}
-.pad{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:22px;padding:20px 0 max(36px,calc(env(safe-area-inset-bottom) + 24px))}
+.pad{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:36px;padding:20px 0 max(36px,calc(env(safe-area-inset-bottom) + 24px))}
 /* maker's mark, stamped faintly into the brass */
-.stamp{color:rgba(45,20,4,.3);text-shadow:0 1px 0 rgba(255,226,180,.22),0 -1px 0 rgba(20,8,0,.18);font:700 9px/1.35 Cinzel,Georgia,serif;letter-spacing:.08em;pointer-events:none;user-select:none}
+.stamp{color:rgba(45,20,4,.46);text-shadow:0 1px 0 rgba(255,226,180,.32),0 -1px 0 rgba(20,8,0,.22);font:700 9px/1.35 Cinzel,Georgia,serif;letter-spacing:.08em;pointer-events:none;user-select:none}
 .stamp.l{justify-self:end}.stamp.r{justify-self:start;text-align:left}
-.stamp svg{display:block;width:40px;height:46px;filter:drop-shadow(0 1px 0 rgba(255,226,180,.22))}
+.stamp svg{display:block;width:40px;height:46px;filter:drop-shadow(0 1px 0 rgba(255,226,180,.32))}
 /* antique key: scratched brass dish, worn bright where the thumb lands, in a knurled bronze collar */
 .key{--gl:transparent;position:relative;width:96px;height:96px;border-radius:50%;border:0;touch-action:none;transition:transform .06s,box-shadow .06s;
  background:var(--tile,none) center/130px,
