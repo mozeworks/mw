@@ -191,7 +191,7 @@ function tone(t0,dur){const c=ac();if(!c||!S.sound)return;const o=c.createOscill
  o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+dur+.02)}
 function beep(s){const d=s==='.'?U():U()*3;const c=ac();if(c)tone(c.currentTime+.005,d/1000);try{navigator.vibrate&&navigator.vibrate(s==='.'?20:60)}catch(e){}}
 let held=null;
-const TH=()=>Math.max(150,Math.min(300,S.gap/4));
+const TH=()=>Math.max(110,Math.min(240,S.gap/5));
 function holdStart(){const c=ac();clearTimeout(timer);clearTimeout(wtimer);held={t:performance.now()};
  if(c&&S.sound){const o=c.createOscillator(),g=c.createGain();o.frequency.value=620;g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.35,c.currentTime+.006);o.connect(g).connect(c.destination);o.start();held.o=o;held.g=g}
  const k=$('key');k.classList.add('down');held.lt=setTimeout(()=>{k.classList.add('long');try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}},TH());
