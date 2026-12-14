@@ -93,7 +93,7 @@ nav button[aria-pressed=true]::before{background:radial-gradient(circle at 35% 3
 @keyframes bl{50%{opacity:0}}
 .msg{font:600 14px/19px Inter,sans-serif;height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#7a5530}.msg.ok{color:#1f7a3c}.msg.bad{color:#b3261e}
 /* board: the LED screen is set below the brass, with a crisp flush edge (dark seam, light catching the lower lip) */
-.board{position:relative;flex:1 1 auto;min-height:0;align-self:center;aspect-ratio:406/466;max-width:100%;border-radius:13px;background:#10141c;
+.board{position:relative;flex:1 1 auto;min-height:0;align-self:center;aspect-ratio:406/428;max-width:100%;border-radius:13px;background:#10141c;
  box-shadow:0 0 0 1.5px rgba(25,10,2,.85),0 0 0 3px rgba(120,80,35,.35),0 1.5px 0 2.5px rgba(255,226,175,.5),0 -1.5px 0 2.5px rgba(35,15,3,.45)}
 .board::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
  box-shadow:inset 0 7px 10px -2px rgba(0,0,0,.75),inset 0 0 0 1px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.06)}
@@ -205,7 +205,7 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
   <button data-m="decode" aria-pressed="false">Decode</button>
   <button data-m="ear" class="earb" aria-pressed="false" aria-label="Copy by ear" title="Copy by ear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M7 9.5a5.5 5.5 0 0 1 11 0c0 3.2-2.4 4.2-3.3 5.8-.8 1.4-.9 3.2-2.7 4.2-1.6.9-3.6.2-4.3-1.3"/><path d="M10.2 10a2.3 2.3 0 0 1 4.6 0c0 1.6-1.6 2.1-1.8 3.4"/></svg></button>
  </nav>
- <section class="board"><svg id="svg" viewBox="-18 -6 406 466" preserveAspectRatio="xMidYMid meet" aria-label="Morse tree board"></svg></section>
+ <section class="board"><svg id="svg" viewBox="-18 -6 406 428" preserveAspectRatio="xMidYMid meet" aria-label="Morse tree board"></svg></section>
  <div class="ctl">
  <div class="tools">
   <button id="bSpace">Space</button>
@@ -321,11 +321,11 @@ const R=Object.fromEntries(Object.entries(M).map(([k,v])=>[v,k]));
 const PRE=new Set(['']);for(const v of Object.values(M))for(let i=1;i<=v.length;i++)PRE.add(v.slice(0,i));
 const BL={'..--':1,'---.':1,'----':1};
 const P={O:[62,40,0,-20],M:[108,40,0,-20],T:[148,40,0,-20],E:[217,40,0,-20],I:[252,40,0,-20],S:[285,40,0,-20],H:[322,40,0,-20],'5':[357,40,0,-20],
-G:[108,110,19,0],Q:[62,110,0,19],Z:[108,160,19,0],'7':[70,160,-18,0],U:[252,110,-19,0],F:[252,160,-19,0],V:[285,110,17,0],'3':[285,160,17,0],'4':[322,100,17,0],
-'..--':[268,195],'2':[318,195,21,0],
-N:[148,240,19,0],K:[108,240,0,-18],Y:[62,240,0,-18],C:[108,282,19,0],A:[217,240,-20,0],R:[252,240,0,19],L:[287,240,19,0],
-D:[148,325,19,0],X:[108,325,-23,0],B:[148,370,-19,0],'6':[148,412,19,0],W:[217,325,-21,0],P:[252,325,19,0],J:[217,370,19,0],'1':[217,414,19,0],
-'---.':[31,360],'8':[66,360,18,0],'----':[12,392],'9':[45,392,18,0],'0':[12,430,17,0]};
+G:[108,92,19,0],Q:[62,92,0,19],Z:[108,140,19,0],'7':[70,140,-18,0],U:[252,92,-19,0],F:[252,140,-19,0],V:[285,92,17,0],'3':[285,140,17,0],'4':[322,84,17,0],
+'..--':[268,172],'2':[318,172,21,0],
+N:[148,212,19,0],K:[108,212,0,-18],Y:[62,212,0,-18],C:[108,250,19,0],A:[217,212,-20,0],R:[252,212,0,19],L:[287,212,19,0],
+D:[148,290,19,0],X:[108,290,-23,0],B:[148,330,-19,0],'6':[148,372,19,0],W:[217,290,-21,0],P:[252,290,19,0],J:[217,330,19,0],'1':[217,374,19,0],
+'---.':[31,322],'8':[66,322,18,0],'----':[12,352],'9':[45,352,18,0],'0':[12,392,17,0]};
 const CODE=k=>BL[k]?k:M[k];
 const ON=new Set(Object.keys(P).map(CODE));
 const ROOT=[185,40];
@@ -356,11 +356,11 @@ window.claude?.hot?.snapshot?.(()=>({mode:S.mode,text:S.text,streak:S.streak}));
  const [rx,ry]=ROOT;
  $('svg').innerHTML=`<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2128"/><stop offset="1" stop-color="#0f1115"/></linearGradient></defs>
- <rect x="-18" y="-6" width="406" height="466" rx="15" fill="url(#pcb)"/><rect x="-11" y="1" width="392" height="452" rx="10" fill="none" stroke="#c9a65e" stroke-opacity=".55" stroke-width="1.2"/>
+ <rect x="-18" y="-6" width="406" height="428" rx="15" fill="url(#pcb)"/><rect x="-11" y="1" width="392" height="414" rx="10" fill="none" stroke="#c9a65e" stroke-opacity=".55" stroke-width="1.2"/>
  ${lines}<path class="tr" d="M${rx} ${ry-6}L${rx-9} ${ry-24}M${rx} ${ry-6}L${rx+9} ${ry-24}M${rx} ${ry-6}L${rx} ${ry-24}M${rx-6} ${ry-24}a6 4 0 0 0 12 0"/>
  ${nodes}<circle class="root" id="nroot" cx="${rx}" cy="${ry}" r="5"/>${labels}
- <circle cx="357" cy="410" r="8" class="n d on"/><text class="lb" x="337" y="410" style="font-size:15px;text-anchor:end;fill:#8a7444;letter-spacing:.06em">DOT</text>
- <rect x="343" y="428" width="28" height="15" rx="2" class="n h on"/><text class="lb" x="337" y="435.5" style="font-size:15px;text-anchor:end;fill:#8a7444;letter-spacing:.06em">DASH</text>`}
+ <circle cx="357" cy="372" r="8" class="n d on"/><text class="lb" x="337" y="372" style="font-size:15px;text-anchor:end;fill:#8a7444;letter-spacing:.06em">DOT</text>
+ <rect x="343" y="390" width="28" height="15" rx="2" class="n h on"/><text class="lb" x="337" y="397.5" style="font-size:15px;text-anchor:end;fill:#8a7444;letter-spacing:.06em">DASH</text>`}
 const NODES=[...document.querySelectorAll('#svg [data-c]')];
 const target=()=>S.mode==='ear'?(ear&&ear.st==='reveal'?ear.cur:null):S.hint?(S.mode==='learn'?learn:S.mode==='decode'&&dec?dec.w[dec.i]:null):null;
 function paint(){const tg=target();const tc=tg&&M[tg]||'';const cur=buf||last;
