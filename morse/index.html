@@ -49,7 +49,7 @@ nav button[aria-pressed=true]{background:linear-gradient(#f2d389,#b8873a);color:
 .tools button{height:44px;border:0;border-radius:10px;color:#f3dcb4;font:600 14px Inter,sans-serif;
  background:linear-gradient(#5d2e12,#3a1a08);box-shadow:inset 0 1px 0 rgba(255,200,150,.35),0 2px 0 #2a1205}
 .tools button:disabled{opacity:.4}
-.pad{flex:none;display:grid;place-items:center;padding:8px 0 max(14px,calc(env(safe-area-inset-bottom) + 6px))}
+.pad{flex:none;display:grid;place-items:center;padding:10px 0 max(30px,calc(env(safe-area-inset-bottom) + 18px))}
 .key{--gl:transparent;width:68px;height:68px;border-radius:50%;border:0;touch-action:none;transition:transform .06s,box-shadow .06s;
  background:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 55%,rgba(60,30,5,.35) 100%),linear-gradient(165deg,#6e4612 0%,#b8873a 38%,#e9c97f 78%,#fff0c2 100%);
  box-shadow:inset 0 6px 10px rgba(40,18,2,.6),inset 0 -4px 7px rgba(255,240,200,.55),0 0 0 4px #6b3416,0 0 0 6px #e3a06a,0 0 0 7px #5a2c12,0 5px 9px 7px rgba(0,0,0,.3),0 0 16px 9px var(--gl)}
@@ -177,7 +177,15 @@ function paint(){const tg=target();const tc=tg&&M[tg]||'';const cur=buf||last;
 
 /* sound */
 const U=()=>Math.max(60,Math.min(110,S.gap/8));
-function ac(){if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx}
+/* phone audio: play through the silent switch where Safari allows it, unlock on the first touch,
+   and wake the context back up whenever iOS or Android has suspended or interrupted it */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+function ac(){if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'})}catch(e){}}
+ if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});return ctx}
+function unlock(){const c=ac();if(!c)return;try{const b=c.createBuffer(1,1,22050),src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start(0)}catch(e){}}
+['touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx)ctx.resume().catch(()=>{})});
+window.addEventListener('pageshow',()=>{if(ctx)ctx.resume().catch(()=>{})});
 function tone(t0,dur){const c=ac();if(!c||!S.sound)return;const o=c.createOscillator(),g=c.createGain();o.frequency.value=620;o.type='sine';
  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.006);g.gain.setValueAtTime(.35,t0+dur-.008);g.gain.linearRampToValueAtTime(0,t0+dur);
  o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+dur+.02)}
