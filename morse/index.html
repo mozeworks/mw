@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Morse pocket trainer</title>
+<meta name="claude:search" content="A copper steampunk Morse code trainer for phones, built around a lit tree board where dots step right and dashes step down or left. Tap the brass dot key in the bottom-left corner and the dash key in the bottom-right; round dot lights glow green and dash bars glow red as you trace your path to a letter, and gold rings mark targets. A readout at the top shows the decoded text as you type, with free typing, a letter drill and a decode-the-message challenge.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Courier+Prime:wght@700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#160e09;--cu1:#e3a06a;--cu2:#b5683a;--cu3:#7a3f1e;
+--trace:#c9a65e;--off:#8d8a5c;--grn:#5dff8a;--red:#ff3b2f;--paper:#f3e6c8;--ink:#2a1a0e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 30%,#2a1a10,var(--bg));color:var(--paper);font:16px/1.4 Inter,system-ui,sans-serif;
+ overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;overscroll-behavior:none}
+.dev{position:relative;height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:10px;
+ padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));
+ background:linear-gradient(135deg,var(--cu1) 0%,var(--cu2) 28%,#d88c55 48%,var(--cu3) 78%,#a2552c 100%);
+ box-shadow:inset 0 0 0 3px #5a2c12,inset 0 0 0 6px #e8b27f,inset 0 0 40px rgba(60,20,0,.55)}
+.dev::before,.dev::after{content:"";position:absolute;top:max(14px,env(safe-area-inset-top));width:12px;height:12px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ffe1b0,#a85f2e 55%,#4a220c);box-shadow:0 1px 1px rgba(0,0,0,.5)}
+.dev::before{left:16px}.dev::after{right:16px}
+@media(min-width:521px){.dev{border-radius:34px;height:calc(100% - 32px);margin-top:16px}}
+header{display:flex;align-items:center;justify-content:center;padding-top:2px}
+h1{font:700 21px/1.05 Cinzel,Georgia,serif;margin:0;color:#3b1c08;text-shadow:0 1px 0 rgba(255,220,180,.6);letter-spacing:.06em}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;
+ background:linear-gradient(#5a2c12,#3d1d0a);box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 1px 0 rgba(255,220,180,.5)}
+nav button{height:38px;border:0;border-radius:9px;background:transparent;color:#e9c79a;font:600 15px Inter,sans-serif}
+nav button[aria-pressed=true]{background:linear-gradient(#f2d389,#b8873a);color:var(--ink);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.read{border-radius:12px;padding:8px 12px;background:linear-gradient(#f6ead0,#e4cfa4);color:var(--ink);margin:0 4px;
+ box-shadow:inset 0 2px 6px rgba(80,40,0,.45),0 0 0 3px #6e3818,0 0 0 5px #e2a874;font-family:"Courier Prime",Courier,monospace}
+.st{display:flex;justify-content:space-between;gap:8px;font:600 13px Inter,sans-serif;color:#7a5530}
+.txt{font-size:30px;font-weight:700;line-height:1.25;min-height:38px;white-space:nowrap;overflow:hidden;letter-spacing:.06em}
+.txt .p{color:#a8885f}.txt .g{color:#1f7a3c}.txt .c{display:inline-block;width:.5em;border-bottom:3px solid var(--ink);animation:bl 1s steps(1) infinite}
+.txt:empty::before{content:"Tap dot or dash to begin";font:500 16px Inter,sans-serif;color:#9a7a55;letter-spacing:0}
+@keyframes bl{50%{opacity:0}}
+.msg{font:600 14px Inter,sans-serif;min-height:19px;color:#7a5530}.msg.ok{color:#1f7a3c}.msg.bad{color:#b3261e}
+.board{flex:1 1 auto;min-height:0;display:grid;place-items:center;padding:6px;border-radius:16px;
+ background:linear-gradient(145deg,#f0c08a,#8e4a22);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 1px 0 #ffd9ad}
+.board svg{width:100%;height:100%;display:block}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tools button{height:44px;border:0;border-radius:10px;color:#f3dcb4;font:600 14px Inter,sans-serif;
+ background:linear-gradient(#5d2e12,#3a1a08);box-shadow:inset 0 1px 0 rgba(255,200,150,.35),0 2px 0 #2a1205}
+.tools button:disabled{opacity:.4}
+.pad{flex:none;height:calc(min(34vw,160px) + 26px + env(safe-area-inset-bottom))}
+.key{position:fixed;bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));width:min(34vw,160px);aspect-ratio:1;border-radius:50%;border:0;
+ background:radial-gradient(circle at 38% 30%,#fff1c4,#e1b864 28%,#a57324 62%,#5e3c0f 100%);color:#3a2408;
+ box-shadow:0 0 0 6px #6b3416,0 0 0 9px #d9925c,0 9px 0 6px #3e1c08,0 14px 22px rgba(0,0,0,.55);display:grid;place-items:center;touch-action:none}
+.key.down{transform:translateY(6px);box-shadow:0 0 0 6px #6b3416,0 0 0 9px #d9925c,0 3px 0 6px #3e1c08,0 5px 10px rgba(0,0,0,.5)}
+#dot{left:max(24px,calc(env(safe-area-inset-left) + 12px))}#dash{right:max(24px,calc(env(safe-area-inset-right) + 12px))}
+@media(min-width:521px){#dot{left:calc(50% - 260px + 30px)}#dash{right:calc(50% - 260px + 30px)}}
+.key b{display:block;border:2px solid #3a2408}
+#dot b{background:radial-gradient(circle at 40% 35%,#d4ffe0,#2fd765 55%,#137a37);box-shadow:0 0 10px rgba(93,255,138,.55)}
+#dash b{background:linear-gradient(#ffb3a8,#ff3b2f 50%,#a3170f);box-shadow:0 0 10px rgba(255,59,47,.55)}
+#dot.down b{box-shadow:0 0 22px 6px rgba(93,255,138,.9)}#dash.down b{box-shadow:0 0 22px 6px rgba(255,59,47,.9)}
+#dot b{width:22%;aspect-ratio:1;border-radius:50%}#dash b{width:54%;height:14%;border-radius:6px}
+.key small{position:absolute;bottom:17%;font:700 12px Cinzel,serif;color:#4a2c0a;letter-spacing:.08em}
+button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
+.tr{stroke:var(--trace);stroke-width:2.4;fill:none;stroke-linecap:round}
+.n{fill:var(--off);stroke:#4b4a2c;stroke-width:1.5;transition:fill .12s}
+.lb{fill:var(--trace);font:600 15px Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+.d.t{fill:#4f8a55}.d.on{fill:var(--grn);filter:url(#glow)}
+.h.t{fill:#93413a}.h.on{fill:var(--red);filter:url(#glow)}
+.n.rt{stroke:#ffd35a;stroke-width:2.5}.n.r{stroke:#fff0a0;stroke-width:3.5;fill:#d8cc90}
+.root{fill:#2a2c22;stroke:var(--trace);stroke-width:1.5}.root.on{fill:#f3e6c8;filter:url(#glow)}.root.r{fill:#ffb020;filter:url(#glow)}
+.sheet{position:fixed;inset:0;background:rgba(10,5,2,.75);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet.open{display:flex}
+.card{background:linear-gradient(#f6ead0,#e8d6ae);color:var(--ink);width:100%;max-width:520px;max-height:85%;overflow:auto;border-radius:22px 22px 0 0;
+ padding:18px max(16px,env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom));border-top:5px solid #b5683a}
+.card h2{font:700 21px Cinzel,serif;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.card h2 button{height:44px;padding:0 16px;border:0;border-radius:10px;background:#3a1a08;color:#f3dcb4;font:600 15px Inter}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.grid button{border:0;background:#fffaf0;border-radius:9px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;
+ font:700 18px "Courier Prime",monospace;color:var(--ink);min-height:44px;box-shadow:0 1px 0 #c9ab78}
+.grid button span{letter-spacing:.06em;color:#9a4a1e}
+.row{display:flex;gap:8px;align-items:center;margin:14px 0 4px;flex-wrap:wrap}
+.row label{font-weight:600;flex:1 1 100%}
+.row button{flex:1;height:44px;border:0;border-radius:10px;background:#dcc497;font:600 15px Inter;color:var(--ink)}
+.row button[aria-pressed=true]{background:#3a1a08;color:#f3dcb4}
+.note{color:#7a5530;font-size:14px;margin:10px 0 0}
+@media(max-height:680px){h1{font-size:18px}nav button{height:34px}.txt{font-size:24px;min-height:30px}.tools button{height:40px}}
+@media(prefers-reduced-motion:reduce){.txt .c{animation:none}.n{transition:none}}
+</style>
+</head>
+<body>
+<main class="dev">
+ <header><h1>Morse Code</h1></header>
+ <section class="read" aria-live="polite">
+  <div class="st"><span id="mlabel">Free type</span><span id="score"></span></div>
+  <div class="txt" id="txt"></div>
+  <div class="msg" id="msg"></div>
+ </section>
+ <nav id="modes">
+  <button data-m="free" aria-pressed="true">Free</button>
+  <button data-m="learn" aria-pressed="false">Learn</button>
+  <button data-m="decode" aria-pressed="false">Decode</button>
+ </nav>
+ <section class="board"><svg id="svg" viewBox="0 0 330 420" preserveAspectRatio="xMidYMid meet" aria-label="Morse tree board"></svg></section>
+ <div class="tools">
+  <button id="bSpace">Space</button>
+  <button id="bDel">Delete</button>
+  <button id="bPlay">Play</button>
+  <button id="bChart">Chart</button>
+ </div>
+ <div class="pad"></div>
+ <button class="key" id="dot" aria-label="Dot"><b></b><small>DOT</small></button>
+ <button class="key" id="dash" aria-label="Dash"><b></b><small>DASH</small></button>
+</main>
+
+<div class="sheet" id="sheet"><div class="card" role="dialog" aria-label="Morse chart and settings">
+ <h2>Morse chart <button id="bClose">Done</button></h2>
+ <div class="grid" id="grid"></div>
+ <div class="row"><label>Letter gap (pause that ends a letter)</label>
+  <button data-g="1200">Slow</button><button data-g="800">Normal</button><button data-g="500">Fast</button></div>
+ <div class="row"><label>Sound</label><button data-s="1">On</button><button data-s="0">Off</button></div>
+ <div class="row"><label>Ring the target in gold in Learn and Decode</label><button data-h="1">Show</button><button data-h="0">Hide</button></div>
+ <p class="note">On the board a dot steps to a round light, a dash to a bar. Dots light green, dashes light red, the target gets a gold ring, and the start light turns orange at a dead end. Tap a letter here to hear it. Keys: . or J for dot, - or K for dash, space, backspace.</p>
+</div></div>
+
+<script>
+{
+const M={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',
+'1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.','0':'-----','?':'..--..','!':'-.-.--','.':'.-.-.-'};
+const R=Object.fromEntries(Object.entries(M).map(([k,v])=>[v,k]));
+const PRE=new Set(['']);for(const v of Object.values(M))for(let i=1;i<=v.length;i++)PRE.add(v.slice(0,i));
+const P={O:[37,40,0,-20],M:[83,40,0,-20],T:[130,40,0,-20],E:[192,40,0,-20],I:[227,40,0,-20],S:[260,40,0,-20],H:[297,40,0,-20],
+G:[83,110,19,0],Q:[37,110,0,19],Z:[83,160,19,0],U:[227,110,-19,0],F:[227,160,19,0],V:[260,110,17,0],
+N:[130,210,19,0],K:[83,210,0,-18],Y:[37,210,0,-18],C:[83,260,19,0],A:[192,210,-20,0],R:[227,210,0,19],L:[262,210,19,0],
+D:[130,310,19,0],X:[83,310,-23,0],B:[130,362,-19,0],W:[192,310,-21,0],P:[227,310,19,0],J:[192,362,19,0]};
+const ROOT=[160,40];
+const ORDER='ETAINMSODRUKGWHLFCPBYVXQZJ';
+const WORDS=['SOS','HELLO','MORSE','CODE','RADIO','SIGNAL','PING','STAR','HI','LOVE','SPARK','BEEP','ROGER','OVER','QUIZ','DOT','DASH','WAVE','MOON','GEAR','STEAM','BRASS','CODE IS FUN','HELLO WORLD','SEND HELP','I SEE YOU','NICE WORK','FULL STEAM'];
+const pretty=p=>p.replace(/\./g,'·').replace(/-/g,'—');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const $=id=>document.getElementById(id);
+
+let saved={};try{saved=JSON.parse(localStorage.getItem('morse-pocket')||'{}')}catch(e){}
+const S=Object.assign({mode:'free',text:'',gap:800,sound:1,hint:1,lvl:3,streak:0,best:0,solved:0},saved);
+let buf='',timer=0,wtimer=0,lastT=0,learn=null,dec=null,ctx=null,playing=0,last='',bad=0;
+const save=()=>{try{localStorage.setItem('morse-pocket',JSON.stringify({gap:S.gap,sound:S.sound,hint:S.hint,lvl:S.lvl,best:S.best,solved:S.solved,mode:S.mode,text:S.text}))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>({mode:S.mode,text:S.text,streak:S.streak}));
+
+/* board */
+{const code=Object.fromEntries(Object.keys(P).map(k=>[M[k],k]));
+ const pos=c=>c===''?ROOT:P[code[c]];
+ let lines='',nodes='',labels='';
+ for(const k in P){const c=M[k],[x,y,dx,dy]=P[k],[px,py]=pos(c.slice(0,-1));
+  lines+=`<path class="tr" d="M${px} ${py}L${x} ${py}L${x} ${y}"/>`;
+  nodes+=c.endsWith('.')?`<circle class="n d" id="n${k}" cx="${x}" cy="${y}" r="10.5"/>`
+   :px===x?`<rect class="n h" id="n${k}" x="${x-6.5}" y="${y-13}" width="13" height="26" rx="2"/>`
+   :`<rect class="n h" id="n${k}" x="${x-13}" y="${y-6.5}" width="26" height="13" rx="2"/>`;
+  labels+=`<text class="lb" x="${x+dx}" y="${y+dy}">${k}</text>`}
+ const [rx,ry]=ROOT;
+ $('svg').innerHTML=`<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2128"/><stop offset="1" stop-color="#0f1115"/></linearGradient></defs>
+ <rect x="2" y="2" width="326" height="416" rx="14" fill="url(#pcb)" stroke="#c9a65e" stroke-width="2"/>
+ ${lines}<path class="tr" d="M${rx} ${ry-6}L${rx-9} ${ry-24}M${rx} ${ry-6}L${rx+9} ${ry-24}M${rx} ${ry-6}L${rx} ${ry-24}M${rx-6} ${ry-24}a6 4 0 0 0 12 0"/>
+ ${nodes}<circle class="root" id="nroot" cx="${rx}" cy="${ry}" r="5"/>${labels}
+ <circle cx="44" cy="398" r="6" class="n d on"/><text class="lb" x="56" y="398" style="font-size:12px;text-anchor:start;fill:#8a7444">dot</text>
+ <rect x="262" y="392" width="20" height="11" rx="2" class="n h on"/><text class="lb" x="256" y="398" style="font-size:12px;text-anchor:end;fill:#8a7444">dash</text>`}
+const target=()=>S.hint?(S.mode==='learn'?learn:S.mode==='decode'&&dec?dec.w[dec.i]:null):null;
+function paint(){const tg=target();const tc=tg&&M[tg]||'';const cur=buf||last;
+ for(const k in P){const c=M[k];let cl='n '+(c.endsWith('.')?'d':'h');
+  if(cur&&cur.startsWith(c))cl+=c===cur?' on':' t';
+  else if(tc&&tc.startsWith(c))cl+=c===tc?' r':' rt';
+  $('n'+k).setAttribute('class',cl)}
+ $('nroot').setAttribute('class','root'+(bad?' r':(!cur?' on':'')))}
+
+/* sound */
+const U=()=>Math.max(60,Math.min(110,S.gap/8));
+function ac(){if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx}
+function tone(t0,dur){const c=ac();if(!c||!S.sound)return;const o=c.createOscillator(),g=c.createGain();o.frequency.value=620;o.type='sine';
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.006);g.gain.setValueAtTime(.35,t0+dur-.008);g.gain.linearRampToValueAtTime(0,t0+dur);
+ o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+dur+.02)}
+function beep(s){const d=s==='.'?U():U()*3;const c=ac();if(c)tone(c.currentTime+.005,d/1000);try{navigator.vibrate&&navigator.vibrate(s==='.'?20:60)}catch(e){}}
+function playText(t){if(!t)return;const c=ac();const u=U()/1000;let at=c?c.currentTime+.1:0,ms=100;playing++;
+ const steps=[];for(const w of t.split(' ')){for(const ch of w){const p=M[ch];if(!p)continue;let pre='';
+   for(const s of p){pre+=s;const d=s==='.'?u:u*3;steps.push([ms,pre]);if(c)tone(at,d);at+=d+u;ms+=(d+u)*1000}
+   at+=u*2;ms+=u*2000;steps.push([ms-u*1500,''])}at+=u*4;ms+=u*4000}
+ steps.forEach(([t,p])=>setTimeout(()=>{if(!buf){last=p;paint()}},t));setTimeout(()=>{playing--;if(!buf){last='';paint()}},ms)}
+
+/* input */
+function key(s){beep(s);clearTimeout(timer);clearTimeout(wtimer);clearTimeout(lastT);last='';
+ if(buf.length>=6)buf='';buf+=s;bad=PRE.has(buf)?0:1;if(bad)flash(false,'No letter down that path');else if($('msg').textContent==='No letter down that path')flash(true,'');
+ timer=setTimeout(commit,S.gap);paint();drawRead()}
+function commit(){const ch=R[buf]||'?';const p=buf;buf='';bad=0;last=P[ch]?p:'';clearTimeout(lastT);lastT=setTimeout(()=>{last='';paint()},S.gap*1.2);
+ if(S.mode==='free'){S.text=(S.text+ch).slice(-400);wtimer=setTimeout(()=>{if(S.text&&!S.text.endsWith(' ')){S.text+=' ';drawRead();save()}},S.gap*2.5);save()}
+ else if(S.mode==='learn')checkLearn(ch,p);else checkDec(ch,p);
+ paint();drawRead()}
+function drawRead(){const t=$('txt');const pend=buf?`<span class="p">${esc(R[buf]||'?')}</span>`:'';
+ if(S.mode==='free')t.innerHTML=esc(S.text)+pend+((S.text||buf)?'<span class="c"></span>':'');
+ else if(S.mode==='learn')t.innerHTML=`${learn} <span class="p" style="font-size:20px">${S.hint?pretty(M[learn]):''}</span>${buf?' → '+pend:''}`;
+ else{let h='';const w=dec.w;for(let k=0;k<w.length;k++)h+=w[k]===' '?' ':k<dec.i?`<span class="g">${w[k]}</span>`:'_';t.innerHTML=h+(buf?' → '+pend:'')}
+ t.scrollLeft=t.scrollWidth}
+function flash(ok,txt){const m=$('msg');m.textContent=txt;m.className='msg '+(ok?'ok':'bad')}
+function score(){$('score').textContent=S.mode==='learn'?`Streak ${S.streak} · best ${S.best} · ${Math.min(26,S.lvl+3)} letters`:S.mode==='decode'?`Decoded ${S.solved}`:''}
+
+/* learn */
+function newLetter(){const pool=ORDER.slice(0,Math.min(26,S.lvl+3));let c;do{c=pool[Math.floor(Math.random()*pool.length)]}while(c===learn&&pool.length>1);learn=c;score();drawRead();paint()}
+function checkLearn(ch,p){if(ch===learn){S.streak++;S.best=Math.max(S.best,S.streak);if(S.streak%5===0&&S.lvl<23)S.lvl++;flash(true,'Correct!');save();setTimeout(newLetter,450)}
+ else{S.streak=0;flash(false,`That was ${ch==='?'?pretty(p):ch}. ${learn} is ${pretty(M[learn])}`);score()}}
+
+/* decode */
+function newWord(){let w;do{w=WORDS[Math.floor(Math.random()*WORDS.length)]}while(dec&&w===dec.w);dec={w,i:0};skip();score();drawRead();paint();
+ $('msg').textContent='Listen, then key each letter';$('msg').className='msg';setTimeout(()=>playText(w),400)}
+function skip(){while(dec.w[dec.i]===' ')dec.i++}
+function checkDec(ch,p){if(ch===dec.w[dec.i]){dec.i++;skip();if(dec.i>=dec.w.length){S.solved++;save();score();flash(true,'Message decoded!');setTimeout(newWord,1600)}else flash(true,'Got it')}
+ else flash(false,`${ch==='?'?pretty(p):ch} isn't it. Try again`)}
+
+/* modes */
+function setMode(m){S.mode=m;buf='';last='';bad=0;clearTimeout(timer);clearTimeout(wtimer);$('msg').textContent='';
+ document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ const f=m==='free';$('bSpace').disabled=!f;$('bDel').textContent=f?'Delete':'Skip';
+ $('mlabel').textContent={free:'Free type',learn:'Key this letter',decode:'Decode the message'}[m];
+ if(f){score();drawRead();paint()}else if(m==='learn')newLetter();else newWord();save()}
+
+/* sheet */
+$('grid').innerHTML=Object.entries(M).map(([k,v])=>`<button data-c="${esc(k)}">${esc(k)}<span>${pretty(v)}</span></button>`).join('');
+function drawSet(){document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.gap));
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===S.sound));
+ document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===S.hint))}
+$('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.id==='sheet'||e.target.id==='bClose'){$('sheet').classList.remove('open');drawRead();paint();return}
+ if(!b)return;if(b.dataset.c)playText(b.dataset.c);if(b.dataset.g)S.gap=+b.dataset.g;if(b.dataset.s)S.sound=+b.dataset.s;if(b.dataset.h)S.hint=+b.dataset.h;drawSet();save()});
+
+/* wiring */
+const press=(el,s)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();el.classList.add('down');key(s)});
+ ['pointerup','pointerleave','pointercancel'].forEach(t=>el.addEventListener(t,()=>el.classList.remove('down')));
+ el.addEventListener('click',e=>{if(e.detail===0)key(s)});el.addEventListener('contextmenu',e=>e.preventDefault())};
+press($('dot'),'.');press($('dash'),'-');
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+$('bSpace').onclick=()=>{if(buf){clearTimeout(timer);commit()}if(S.text&&!S.text.endsWith(' ')){S.text+=' ';drawRead();save()}};
+$('bDel').onclick=()=>{if(S.mode==='free'){if(buf){buf='';bad=0;clearTimeout(timer)}else{clearTimeout(wtimer);S.text=S.text.slice(0,-1);save()}drawRead();paint()}
+ else if(S.mode==='learn'){S.streak=0;flash(false,`${learn} is ${pretty(M[learn])}`);setTimeout(newLetter,900)}
+ else{flash(false,`It was ${dec.w}`);setTimeout(newWord,1400)}};
+$('bPlay').onclick=()=>{ac();if(playing)return;playText(S.mode==='free'?S.text.trim():S.mode==='learn'?learn:dec.w)};
+$('bChart').onclick=()=>{drawSet();$('sheet').classList.add('open')};
+document.addEventListener('keydown',e=>{if($('sheet').classList.contains('open')){if(e.key==='Escape')$('bClose').click();return}
+ if(e.repeat)return;const k=e.key.toLowerCase();if(k==='.'||k==='j'){e.preventDefault();key('.')}else if(k==='-'||k==='k'){e.preventDefault();key('-')}
+ else if(k===' '){e.preventDefault();$('bSpace').click()}else if(k==='backspace'){e.preventDefault();$('bDel').click()}});
+
+const start=d=>{if(d&&d.text!=null){S.text=d.text;S.streak=d.streak||0;S.mode=d.mode||S.mode}setMode(S.mode)};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
