@@ -156,6 +156,20 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
  font:700 20px "Courier Prime",monospace;color:#2b1a0c;min-height:44px}
 .grid button:active{background:rgba(120,70,20,.12)}
 .grid button span{letter-spacing:.04em;color:#7e3414;font-size:18px}
+.op{margin:22px 0 6px;text-align:center;color:#4a2a10}
+.op .rule{display:block;width:60%;height:1px;margin:0 auto 14px;background:linear-gradient(90deg,transparent,rgba(74,42,16,.6),transparent)}
+.op svg{display:block;width:100%;max-width:360px;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.op figcaption{font:italic 700 13px Cinzel,Georgia,serif;letter-spacing:.04em;margin-top:6px;opacity:.85}
+.op .arm{transform-box:view-box;transform-origin:182px 128px;transition:transform .045s}
+.op .snd{transform-box:view-box;transform-origin:252px 127px;transition:transform .045s}
+.op .spark{opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .04s}
+.op svg.dn .arm{transform:rotate(5deg)}.op svg.dn .snd{transform:rotate(4deg)}
+.op svg.dn .spark{opacity:1;animation:spk .12s steps(2) infinite}
+@keyframes spk{50%{transform:rotate(25deg) scale(.8)}}
+.op .ink{animation:inkUp 1.8s ease-out forwards}
+@keyframes inkUp{from{opacity:.9;transform:translate(0,0)}to{opacity:0;transform:translate(6px,-34px)}}
+@keyframes flick{0%,100%{opacity:.35}45%{opacity:.55}50%{opacity:.25}}
+.op .glow{animation:flick 3.2s ease-in-out infinite}
 .row{display:flex;gap:8px;align-items:center;margin:16px 0 4px;flex-wrap:wrap}
 .row label{font:700 15px Cinzel,serif;color:#3a1f0a;flex:1 1 100%}
 .row button{flex:1;height:44px;border:1.5px solid rgba(70,40,12,.55);border-radius:4px;background:rgba(255,245,215,.2);font:700 16px "Courier Prime",monospace;color:#3a1f0a}
@@ -208,6 +222,85 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
  <div class="row"><label>Sound</label><button data-s="1">On</button><button data-s="0">Off</button></div>
  <div class="row"><label>Ring the target in gold in Learn and Decode</label><button data-h="1">Show</button><button data-h="0">Hide</button></div>
  <p class="note">On the board a dot steps to a round light, a dash to a bar. Dots light green, dashes light red, the target gets a gold ring, and the start light turns orange at a dead end. Tap a letter here to hear it. In Learn mode the first button switches the drill between letters, numbers and a mix. Tap the big key for a dot; hold it until it glows red for a dash. The hold time follows the speed setting. Keyboard: hold J (or tap . and -), space, backspace.</p>
+ <figure class="op" aria-label="Easter egg: an old telegraph operator keying away. Tap him to listen.">
+  <span class="rule"></span>
+  <svg id="opSvg" viewBox="88 14 232 196" fill="none" stroke="#4a2a10" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+   <defs>
+    <pattern id="hx" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="#4a2a10" stroke-width=".7" stroke-opacity=".75"/></pattern>
+    <pattern id="hx2" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="4.5" stroke="#4a2a10" stroke-width=".55" stroke-opacity=".5"/></pattern>
+   </defs>
+   <!-- booth: panelled back wall -->
+   <rect x="96" y="20" width="218" height="182" rx="2"/>
+   <rect x="100" y="24" width="210" height="174" stroke-width=".7" stroke-opacity=".6"/>
+   <g stroke-width=".6" stroke-opacity=".28"><line x1="114" y1="24" x2="114" y2="150"/><line x1="128" y1="24" x2="128" y2="150"/><line x1="142" y1="24" x2="142" y2="150"/><line x1="156" y1="24" x2="156" y2="150"/><line x1="170" y1="24" x2="170" y2="150"/><line x1="184" y1="24" x2="184" y2="150"/><line x1="198" y1="24" x2="198" y2="150"/><line x1="212" y1="24" x2="212" y2="150"/><line x1="226" y1="24" x2="226" y2="150"/><line x1="240" y1="24" x2="240" y2="150"/><line x1="254" y1="24" x2="254" y2="150"/><line x1="268" y1="24" x2="268" y2="150"/><line x1="282" y1="24" x2="282" y2="150"/><line x1="296" y1="24" x2="296" y2="150"/></g>
+   <line x1="100" y1="110" x2="310" y2="110" stroke-width=".8" stroke-opacity=".5"/>
+   <rect x="100" y="150" width="210" height="48" fill="url(#hx2)" stroke="none"/>
+   <!-- window with telegraph pole and wires -->
+   <rect x="238" y="32" width="62" height="62" fill="rgba(255,250,235,.25)"/>
+   <line x1="269" y1="32" x2="269" y2="94" stroke-width=".9"/><line x1="238" y1="63" x2="300" y2="63" stroke-width=".9"/>
+   <g stroke-width=".7"><line x1="286" y1="94" x2="290" y2="38"/><line x1="280" y1="46" x2="298" y2="47"/><line x1="281" y1="52" x2="297" y2="53"/>
+    <path d="M238 52 Q262 60 284 47 M238 58 Q260 66 284 53 M292 47 Q296 50 300 49 M292 53 Q296 56 300 55" stroke-opacity=".8"/>
+    <path d="M240 90 q8 -6 16 -2 q6 -5 14 0 M276 92 q6 -8 14 -4" stroke-opacity=".55"/></g>
+   <!-- wall clock -->
+   <circle cx="118" cy="48" r="11"/><circle cx="118" cy="48" r="8.5" stroke-width=".6"/>
+   <g stroke-width=".9"><line x1="118" y1="48" x2="118" y2="41.5"/><line x1="118" y1="48" x2="122.5" y2="50"/></g>
+   <g stroke-width=".7"><line x1="125.3" y1="48.0" x2="126.3" y2="48.0"/><line x1="124.3" y1="51.7" x2="125.2" y2="52.2"/><line x1="121.6" y1="54.3" x2="122.1" y2="55.2"/><line x1="118.0" y1="55.3" x2="118.0" y2="56.3"/><line x1="114.3" y1="54.3" x2="113.8" y2="55.2"/><line x1="111.7" y1="51.6" x2="110.8" y2="52.1"/><line x1="110.7" y1="48.0" x2="109.7" y2="48.0"/><line x1="111.7" y1="44.3" x2="110.8" y2="43.8"/><line x1="114.4" y1="41.7" x2="113.9" y2="40.8"/><line x1="118.0" y1="40.7" x2="118.0" y2="39.7"/><line x1="121.7" y1="41.7" x2="122.2" y2="40.8"/><line x1="124.3" y1="44.4" x2="125.2" y2="43.9"/></g>
+   <!-- hanging lamp -->
+   <line x1="200" y1="20" x2="200" y2="38" stroke-width=".8"/>
+   <path d="M190 48 L195 38 H205 L210 48 Z" fill="url(#hx)"/><path d="M196 48 q4 4 8 0"/>
+   <path class="glow" d="M186 52 L170 78 M200 54 V84 M214 52 L230 78 M193 53 L182 80 M207 53 L218 80" stroke-width=".6" stroke-dasharray="2 3"/>
+   <!-- stool -->
+   <path d="M122 158 H150" stroke-width="2.2"/><path d="M126 160 L120 200 M146 160 L152 200 M136 160 V200 M123 182 H149" stroke-width="1"/>
+   <!-- operator: legs -->
+   <path d="M136 152 Q150 150 176 154 L180 157 Q160 160 138 160 Z" fill="url(#hx)"/>
+   <path d="M174 156 L178 194 M181 157 L186 194" />
+   <path d="M175 194 Q182 192 192 196 Q192 199 186 199 H174 Z" fill="#4a2a10"/>
+   <!-- torso and vest -->
+   <path d="M138 100 Q132 120 133 152 L162 153 Q168 128 160 101 Q150 96 138 100 Z" fill="url(#hx)"/>
+   <path d="M152 100 L157 124 L162 103" stroke-width=".9"/>
+   <g fill="#4a2a10" stroke="none"><circle cx="158" cy="128" r="1"/><circle cx="159" cy="136" r="1"/><circle cx="159" cy="144" r="1"/></g>
+   <path d="M150 99 L154 103 L158 99" stroke-width=".9"/>
+   <!-- head, eyeshade, moustache -->
+   <path d="M146 96 V89 M155 96 V90"/>
+   <path d="M143 60 Q138 70 141 82 Q144 89 152 90 Q158 90 160 86 L159 83 L162 81 L160 79 L163 75 L160 71 Q160 64 154 59 Q148 57 143 60 Z" fill="rgba(255,248,230,.35)"/>
+   <path d="M143 61 Q141 54 150 54 Q158 55 158 61" fill="#4a2a10"/>
+   <path d="M139 63 L172 58 L171 61 L146 66 Z" fill="url(#hx)"/>
+   <path d="M141 64 Q150 62 158 61" stroke-width=".9"/>
+   <circle cx="157" cy="69" r=".9" fill="#4a2a10" stroke="none"/>
+   <path d="M154 79 Q158 80 162 78 Q160 82 154 81" fill="#4a2a10"/>
+   <path d="M145 70 q-3 3 0 6"/>
+   <!-- desk -->
+   <path d="M114 150 H310" stroke-width="3"/><path d="M116 153 H308" stroke-width=".8"/>
+   <path d="M120 153 V200 M302 153 V200" stroke-width="1.6"/>
+   <path d="M196 153 H302 V176 H196 Z" fill="url(#hx2)"/><circle cx="249" cy="164" r="1.6" fill="#4a2a10" stroke="none"/>
+   <!-- message pad and inkwell -->
+   <path d="M232 147 L256 144 L258 148 L234 150 Z" fill="rgba(255,250,235,.4)" stroke-width=".8"/>
+   <path d="M290 148 V140 Q290 137 293 137 H299 Q302 137 302 140 V148 Z" fill="url(#hx)"/><path d="M296 137 L304 118" stroke-width=".8"/>
+   <!-- sounder: coils and clapper arm -->
+   <path d="M252 148 H282 V145 H252 Z" fill="#4a2a10"/>
+   <rect x="262" y="131" width="6" height="14" fill="url(#hx)"/><rect x="270" y="131" width="6" height="14" fill="url(#hx)"/>
+   <path d="M254 145 V126" stroke-width="1.6"/>
+   <g class="snd"><path d="M252 127 H281" stroke-width="2.2"/><circle cx="281" cy="127" r="1.6" fill="#4a2a10" stroke="none"/></g>
+   <!-- telegraph key -->
+   <path d="M198 149 H236 V146 H198 Z" fill="#4a2a10"/>
+   <path d="M216 146 V140 M230 146 V141" stroke-width="1.6"/>
+   <g class="spark" stroke-width=".9"><path d="M229 142 l-4 -5 M229 142 l5 -4 M229 142 l1 -7 M229 142 l-6 0 M229 142 l6 1"/></g>
+   <!-- near arm with the hand on the key; this swings when he keys -->
+   <path d="M158 102 Q174 112 184 126" stroke-width="9" stroke="rgba(255,248,230,.55)"/>
+   <path d="M152 104 Q168 112 178 130 M162 100 Q180 110 188 124" />
+   <path d="M168 112 L175 108" stroke-width="2.2"/>
+   <g class="arm">
+    <path d="M178 130 Q194 140 210 137 M187 123 Q198 130 212 131" />
+    <path d="M182 128 Q196 136 210 134" stroke-width="7" stroke="rgba(255,248,230,.4)"/>
+    <path d="M206 137 Q206 131 212 130 Q220 130 222 134 Q220 139 212 139 Z" fill="rgba(255,248,230,.6)"/>
+    <path d="M214 131 q3 1 4 4 M211 131.5 q2 1 3 4" stroke-width=".8"/>
+    <path d="M206 140 H232" stroke-width="2"/><ellipse cx="208" cy="138.5" rx="5" ry="2" fill="#4a2a10"/>
+   </g>
+   <g id="opInk"></g>
+  </svg>
+  <figcaption>Operator Nº 1867, still on the wire · tap to listen</figcaption>
+ </figure>
+
 </div></div>
 
 <script>
@@ -273,11 +366,15 @@ const U=()=>Math.max(60,Math.min(110,S.gap/8));
    and wake the context back up whenever iOS or Android has suspended or interrupted it */
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function ac(){if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'})}catch(e){}}
+ if(ctx&&(ctx.state==='closed'||ctx.state==='interrupted')){fresh();return ac()}
  if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});return ctx}
+/* drop a dead audio engine so the next touch builds a new one (iOS often leaves it silent after sleep) */
+function fresh(){const old=ctx;ctx=null;try{old&&old.close()}catch(e){}}
 function unlock(){const c=ac();if(!c)return;try{const b=c.createBuffer(1,1,22050),src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start(0)}catch(e){}}
-['touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlock,{passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx)ctx.resume().catch(()=>{})});
-window.addEventListener('pageshow',()=>{if(ctx)ctx.resume().catch(()=>{})});
+['pointerdown','touchstart','touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlock,{passive:true,capture:true}));
+/* coming back from sleep or another app: start over with a fresh engine on the next touch */
+let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}if(ctx&&(ctx.state!=='running'||Date.now()-hidAt>1500))fresh()});
+window.addEventListener('pageshow',e=>{if(e.persisted)fresh()});
 function tone(t0,dur){const c=ac();if(!c||!S.sound)return;const o=c.createOscillator(),g=c.createGain();o.frequency.value=620;o.type='sine';
  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.006);g.gain.setValueAtTime(.35,t0+dur-.008);g.gain.linearRampToValueAtTime(0,t0+dur);
  o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+dur+.02)}
@@ -338,6 +435,7 @@ function drawSet(){document.querySelectorAll('[data-g]').forEach(b=>b.setAttribu
  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===S.sound));
  document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===S.hint))}
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.id==='sheet'||e.target.id==='bClose'){closeChart();return}
+ if(e.target.closest('#opSvg')){opLoud=!opLoud;if(opLoud)ac();return}
  if(!b)return;if(b.dataset.c)playText(b.dataset.c);if(b.dataset.g)S.gap=+b.dataset.g;if(b.dataset.s)S.sound=+b.dataset.s;if(b.dataset.h)S.hint=+b.dataset.h;drawSet();save()});
 
 /* wiring */
@@ -359,9 +457,23 @@ function rustle(v=1){const c=ac();if(!c||!S.sound)return;const t0=c.currentTime+
  const hit=(at,dur,f,q,amp)=>{const src=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();src.buffer=buf;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;
   g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(amp*v,at+.008);g.gain.exponentialRampToValueAtTime(.001,at+dur);src.connect(bp).connect(g).connect(c.destination);src.start(at,Math.random()*.2,dur+.05)};
  hit(t0,.45,900,.6,.12);for(let i=0;i<6;i++)hit(t0+.03+Math.random()*.32,.04+Math.random()*.07,1800+Math.random()*3200,1.2,.18+Math.random()*.16)}
+/* easter egg: the operator keys CQ CQ DE 1867 in a loop while the chart is open; tap him to hear it */
+const OP_MSG='CQ CQ DE 1867';let opTok=0,opLoud=false;
+function opRun(){const sv=$('opSvg');if(!sv||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const tok=++opTok,u=95;
+ const ink=$('opInk'),NS='http://www.w3.org/2000/svg',wait=ms=>new Promise(r=>setTimeout(r,ms));
+ (async()=>{await wait(700);while(tok===opTok){for(const ch of OP_MSG){if(tok!==opTok)return;if(ch===' '){await wait(u*4);continue}
+  for(const sym of M[ch]){if(tok!==opTok)return;const d=sym==='.'?u:u*3;sv.classList.add('dn');
+   if(opLoud){const c=ac();if(c)tone(c.currentTime+.005,d/1000)}
+   const m=document.createElementNS(NS,sym==='.'?'circle':'rect');if(sym==='.'){m.setAttribute('cx',258+Math.random()*16);m.setAttribute('cy',120);m.setAttribute('r',1.4)}
+   else{m.setAttribute('x',255+Math.random()*16);m.setAttribute('y',119);m.setAttribute('width',6);m.setAttribute('height',2)}
+   m.setAttribute('fill','#4a2a10');m.setAttribute('stroke','none');m.setAttribute('class','ink');ink.appendChild(m);setTimeout(()=>m.remove(),1900);
+   await wait(d);sv.classList.remove('dn');await wait(u)}
+  await wait(u*2)}
+  await wait(1600)}})()}
+function opStop(){opTok++;opLoud=false;const sv=$('opSvg');if(sv)sv.classList.remove('dn')}
 let closingT=0;
-function openChart(){clearTimeout(closingT);drawSet();const sh=$('sheet');sh.classList.remove('closing');sh.classList.add('open');rustle()}
-function closeChart(){const sh=$('sheet');if(!sh.classList.contains('open')||sh.classList.contains('closing'))return;sh.classList.add('closing');rustle(.6);
+function openChart(){clearTimeout(closingT);drawSet();const sh=$('sheet');sh.classList.remove('closing');sh.classList.add('open');rustle();opRun()}
+function closeChart(){const sh=$('sheet');if(!sh.classList.contains('open')||sh.classList.contains('closing'))return;sh.classList.add('closing');rustle(.6);opStop();
  closingT=setTimeout(()=>{sh.classList.remove('open','closing');drawRead();paint()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:290)}
 $('bChart').onclick=openChart;
 document.addEventListener('keydown',e=>{if($('sheet').classList.contains('open')){if(e.key==='Escape')$('bClose').click();return}
