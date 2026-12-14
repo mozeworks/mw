@@ -23,6 +23,18 @@ body{background:radial-gradient(circle at 50% 30%,#2a1a10,var(--bg));color:var(-
  box-shadow:0 0 0 2px rgba(40,18,4,.55),0 0 0 3px rgba(255,214,160,.35),1px 2px 3px rgba(0,0,0,.5)}
 .scr::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:3px;margin-top:-1.5px;border-radius:1px;
  background:#2e1606;box-shadow:0 1px 0 rgba(255,230,190,.55);transform:rotate(var(--a))}
+/* big corner screws: dulled, scratched heads with grime in the rim and a chewed slot */
+.scr.tl,.scr.tr,.scr.bl,.scr.br{background:var(--tile,none) 13px 7px/60px,
+  radial-gradient(circle at 38% 32%,#f2dcab,#c4975a 35%,#7d4f22 72%,#3d220a)}
+.scr.tl::before,.scr.tr::before,.scr.bl::before,.scr.br::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:linear-gradient(calc(var(--a) + 63deg),transparent 46%,rgba(255,238,200,.55) 47%,transparent 49%),
+  linear-gradient(calc(var(--a) - 41deg),transparent 28%,rgba(40,16,2,.45) 29%,transparent 31%,transparent 66%,rgba(255,236,200,.4) 67%,transparent 68.5%),
+  linear-gradient(calc(var(--a) + 17deg),transparent 73%,rgba(40,16,2,.4) 74%,transparent 76%),
+  radial-gradient(circle at 70% 75%,rgba(30,12,2,.35),transparent 30%),
+  radial-gradient(circle,transparent 60%,rgba(35,16,3,.6) 82%,rgba(20,8,0,.75) 100%);
+ box-shadow:inset 0 -1px 1px rgba(255,225,170,.25)}
+.scr.tl::after,.scr.tr::after,.scr.bl::after,.scr.br::after{background:linear-gradient(90deg,#4a2810,#1f0e03 18%,#2e1606 50%,#1f0e03 82%,#4a2810);
+ box-shadow:0 1px 0 rgba(255,230,190,.45),0 -1px 0 rgba(120,75,30,.5),1.5px 0 0 -.5px rgba(255,225,170,.35)}
 .scr.tl{top:calc(max(12px,env(safe-area-inset-top)) + 10px);left:max(28px,calc(env(safe-area-inset-left) + 14px))}
 .scr.tr{top:calc(max(12px,env(safe-area-inset-top)) + 10px);right:max(28px,calc(env(safe-area-inset-right) + 14px))}
 .scr.bl{bottom:max(22px,calc(env(safe-area-inset-bottom) + 8px));left:max(22px,calc(env(safe-area-inset-left) + 8px))}
