@@ -28,8 +28,19 @@ body{background:radial-gradient(circle at 50% 30%,#2a1a10,var(--bg));color:var(-
 .scr.bl{bottom:max(22px,calc(env(safe-area-inset-bottom) + 8px));left:max(22px,calc(env(safe-area-inset-left) + 8px))}
 .scr.br{bottom:max(22px,calc(env(safe-area-inset-bottom) + 8px));right:max(22px,calc(env(safe-area-inset-right) + 8px))}
 @media(min-width:521px){.dev{border-radius:34px;height:calc(100% - 32px);margin-top:16px}}
-header{display:flex;align-items:center;justify-content:center;padding-top:6px}
-h1{font:700 21px/1.05 Cinzel,Georgia,serif;margin:0;color:#3b1c08;text-shadow:0 1px 0 rgba(255,220,180,.6);letter-spacing:.06em}
+/* title: engraved brass nameplate, pinned at both ends, with small flourishes either side */
+header{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 34px 0}
+header::before,header::after{content:"";flex:1;max-width:46px;height:7px;
+ background:radial-gradient(circle,#3b1c08 0 2.2px,transparent 2.6px) center/7px 7px no-repeat,
+  linear-gradient(rgba(59,28,8,0) 3px,rgba(59,28,8,.75) 3px 4px,rgba(255,220,170,.4) 4px 5px,rgba(59,28,8,0) 5px)}
+h1{position:relative;font:700 20px/1 Cinzel,Georgia,serif;margin:0;padding:6px 22px 5px;border-radius:4px;letter-spacing:.08em;
+ color:#3a1d07;text-shadow:0 1px 0 rgba(255,238,195,.65),0 -1px 0 rgba(40,15,0,.35);
+ background:var(--tile,none) 60px 20px/180px,radial-gradient(140% 160% at 35% 20%,#efd496,#c39a52 50%,#87602a 100%);
+ box-shadow:inset 0 1px 0 rgba(255,245,215,.8),inset 0 -2px 3px rgba(70,35,5,.5),inset 0 0 0 1px rgba(60,30,5,.45),
+  0 0 0 1.5px #2a1406,0 0 0 2.5px rgba(255,210,150,.3),0 3px 5px rgba(0,0,0,.45)}
+h1::before,h1::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fbe6b4,#a0702f 60%,#3d230b);box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+h1::before{left:7px}h1::after{right:7px}
 /* aged metal plates: shared scratch tile over bronze, engraved lettering */
 nav{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px 18px;border-radius:8px;
  background:var(--tile,none) 0 0/180px,linear-gradient(#3a200c,#1f1007);
@@ -132,7 +143,7 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
 .row button{flex:1;height:44px;border:1.5px solid rgba(70,40,12,.55);border-radius:4px;background:rgba(255,245,215,.2);font:700 16px "Courier Prime",monospace;color:#3a1f0a}
 .row button[aria-pressed=true]{background:rgba(60,30,8,.85);color:#efdcae;border-color:rgba(40,18,4,.9);box-shadow:inset 0 0 6px rgba(0,0,0,.5)}
 .note{color:#5e3d1c;font:italic 15px/1.45 "Courier Prime",monospace;margin:14px 0 0}
-@media(max-height:680px){h1{font-size:18px}nav button{height:34px}.txt{font-size:35px;min-height:40px}.tools button{height:40px}}
+@media(max-height:680px){h1{font-size:17px;padding:5px 20px 4px}nav button{height:34px}.txt{font-size:35px;min-height:40px}.tools button{height:40px}}
 @media(prefers-reduced-motion:reduce){.txt .c{animation:none}.n{transition:none}}
 </style>
 </head>
