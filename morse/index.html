@@ -131,7 +131,8 @@ const ORDER='ETAINMSODRUKGWHLFCPBYVXQZJ',NUMS='1234567890';
 const SETS={abc:'Letters',num:'Numbers',mix:'Mix'};
 const WORDS=['SOS','HELLO','MORSE','CODE','RADIO','SIGNAL','PING','STAR','HI','LOVE','SPARK','BEEP','ROGER','OVER','QUIZ','DOT','DASH','WAVE','MOON','GEAR','STEAM','BRASS','CODE IS FUN','HELLO WORLD','SEND HELP','I SEE YOU','NICE WORK','FULL STEAM'];
 const pretty=p=>p.replace(/\./g,'·').replace(/-/g,'—');
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const Z=s=>String(s).replace(/0/g,'Ø');
+const esc=s=>Z(s.replace(/&/g,'&amp;').replace(/</g,'&lt;'));
 const $=id=>document.getElementById(id);
 
 let saved={};try{saved=JSON.parse(localStorage.getItem('morse-pocket')||'{}')}catch(e){}
@@ -149,7 +150,7 @@ window.claude?.hot?.snapshot?.(()=>({mode:S.mode,text:S.text,streak:S.streak}));
   nodes+=c.endsWith('.')?`<circle class="n d" id="${id}" data-c="${c}" cx="${x}" cy="${y}" r="10.5"/>`
    :py!==y?`<rect class="n h" id="${id}" data-c="${c}" x="${x-6.5}" y="${y-13}" width="13" height="26" rx="2"/>`
    :`<rect class="n h" id="${id}" data-c="${c}" x="${x-13}" y="${y-6.5}" width="26" height="13" rx="2"/>`;
-  if(!BL[k])labels+=`<text class="lb${/\d/.test(k)?' num':''}" x="${x+dx}" y="${y+dy}">${k}</text>`}
+  if(!BL[k])labels+=`<text class="lb${/\d/.test(k)?' num':''}" x="${x+dx}" y="${y+dy}">${Z(k)}</text>`}
  const [rx,ry]=ROOT;
  $('svg').innerHTML=`<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2128"/><stop offset="1" stop-color="#0f1115"/></linearGradient></defs>
@@ -199,7 +200,7 @@ function commit(){const ch=R[buf]||'?';const p=buf;buf='';bad=0;last=ON.has(p)?p
  paint();drawRead()}
 function drawRead(){const t=$('txt');const pend=buf?`<span class="p">${esc(R[buf]||'?')}</span>`:'';
  if(S.mode==='free')t.innerHTML=esc(S.text)+pend+((S.text||buf)?'<span class="c"></span>':'');
- else if(S.mode==='learn')t.innerHTML=`${learn} <span class="p" style="font-size:20px">${S.hint?pretty(M[learn]):''}</span>${buf?' → '+pend:''}`;
+ else if(S.mode==='learn')t.innerHTML=`${Z(learn)} <span class="p" style="font-size:20px">${S.hint?pretty(M[learn]):''}</span>${buf?' → '+pend:''}`;
  else{let h='';const w=dec.w;for(let k=0;k<w.length;k++)h+=w[k]===' '?' ':k<dec.i?`<span class="g">${w[k]}</span>`:'_';t.innerHTML=h+(buf?' → '+pend:'')}
  t.scrollLeft=t.scrollWidth}
 function flash(ok,txt){const m=$('msg');m.textContent=txt;m.className='msg '+(ok?'ok':'bad')}
@@ -208,14 +209,14 @@ function score(){$('score').textContent=S.mode==='learn'?`Streak ${S.streak} · 
 /* learn */
 function newLetter(){const L=ORDER.slice(0,Math.min(26,S.lvl+3));const pool=S.set==='num'?NUMS:S.set==='mix'?L+NUMS:L;let c;do{c=pool[Math.floor(Math.random()*pool.length)]}while(c===learn&&pool.length>1);learn=c;score();drawRead();paint()}
 function checkLearn(ch,p){if(ch===learn){S.streak++;S.best=Math.max(S.best,S.streak);if(S.streak%5===0&&S.lvl<23)S.lvl++;flash(true,'Correct!');save();setTimeout(newLetter,450)}
- else{S.streak=0;flash(false,`That was ${ch==='?'?pretty(p):ch}. ${learn} is ${pretty(M[learn])}`);score()}}
+ else{S.streak=0;flash(false,`That was ${ch==='?'?pretty(p):Z(ch)}. ${Z(learn)} is ${pretty(M[learn])}`);score()}}
 
 /* decode */
 function newWord(){let w;do{w=WORDS[Math.floor(Math.random()*WORDS.length)]}while(dec&&w===dec.w);dec={w,i:0};skip();score();drawRead();paint();
  $('msg').textContent='Listen, then key each letter';$('msg').className='msg';setTimeout(()=>playText(w),400)}
 function skip(){while(dec.w[dec.i]===' ')dec.i++}
 function checkDec(ch,p){if(ch===dec.w[dec.i]){dec.i++;skip();if(dec.i>=dec.w.length){S.solved++;save();score();flash(true,'Message decoded!');setTimeout(newWord,1600)}else flash(true,'Got it')}
- else flash(false,`${ch==='?'?pretty(p):ch} isn't it. Try again`)}
+ else flash(false,`${ch==='?'?pretty(p):Z(ch)} isn't it. Try again`)}
 
 /* modes */
 function setMode(m){S.mode=m;buf='';last='';bad=0;clearTimeout(timer);clearTimeout(wtimer);$('msg').textContent='';
@@ -225,7 +226,7 @@ function setMode(m){S.mode=m;buf='';last='';bad=0;clearTimeout(timer);clearTimeo
  if(f){score();drawRead();paint()}else if(m==='learn')newLetter();else newWord();save()}
 
 /* sheet */
-$('grid').innerHTML=Object.entries(M).map(([k,v])=>`<button data-c="${esc(k)}">${esc(k)}<span>${pretty(v)}</span></button>`).join('');
+$('grid').innerHTML=Object.entries(M).map(([k,v])=>`<button data-c="${k.replace(/&/g,'&amp;')}">${esc(k)}<span>${pretty(v)}</span></button>`).join('');
 function drawSet(){document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.gap));
  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===S.sound));
  document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===S.hint))}
@@ -242,7 +243,7 @@ $('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(e.
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
 $('bSpace').onclick=()=>{if(S.mode==='learn'){const k=Object.keys(SETS);S.set=k[(k.indexOf(S.set)+1)%k.length];$('bSpace').textContent=SETS[S.set];buf='';clearTimeout(timer);flash(true,'Drilling '+SETS[S.set].toLowerCase());save();newLetter();return}if(buf){clearTimeout(timer);commit()}if(S.text&&!S.text.endsWith(' ')){S.text+=' ';drawRead();save()}};
 $('bDel').onclick=()=>{if(S.mode==='free'){if(buf){buf='';bad=0;clearTimeout(timer)}else{clearTimeout(wtimer);S.text=S.text.slice(0,-1);save()}drawRead();paint()}
- else if(S.mode==='learn'){S.streak=0;flash(false,`${learn} is ${pretty(M[learn])}`);setTimeout(newLetter,900)}
+ else if(S.mode==='learn'){S.streak=0;flash(false,`${Z(learn)} is ${pretty(M[learn])}`);setTimeout(newLetter,900)}
  else{flash(false,`It was ${dec.w}`);setTimeout(newWord,1400)}};
 $('bPlay').onclick=()=>{ac();if(playing)return;playText(S.mode==='free'?S.text.trim():S.mode==='learn'?learn:dec.w)};
 $('bChart').onclick=()=>{drawSet();$('sheet').classList.add('open')};
