@@ -5,8 +5,14 @@
 <title>Morse pocket trainer</title>
 <meta name="claude:search" content="A copper steampunk Morse code trainer for phones, built around a lit tree board where dots step right and dashes step down or left. Tap the single concave brass key at the bottom center for a dot or hold it for a dash; round dot lights glow green and dash bars glow red as you trace your path to a letter or number, and gold rings mark targets. A readout at the top shows the decoded text as you type, with free typing, a letter drill and a decode-the-message challenge.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Courier+Prime:wght@700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<!-- fonts are bundled next to the page (SIL Open Font License), so nothing loads from a third party -->
+<link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/courier-prime-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Cinzel;font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/cinzel.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/courier-prime-700.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format("woff2")}
+</style>
 <style>
 :root{color-scheme:dark;--bg:#160e09;--cu1:#e3a06a;--cu2:#b5683a;--cu3:#7a3f1e;
 --trace:#c9a65e;--off:#8d8a5c;--grn:#5dff8a;--red:#ff3b2f;--paper:#f3e6c8;--ink:#2a1a0e}
