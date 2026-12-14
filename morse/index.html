@@ -54,7 +54,7 @@ h1::before,h1::after{content:"";position:absolute;top:50%;width:6px;height:6px;m
  background:radial-gradient(circle at 35% 30%,#fbe6b4,#a0702f 60%,#3d230b);box-shadow:0 0 0 1px rgba(0,0,0,.45)}
 h1::before{left:7px}h1::after{right:7px}
 /* aged metal plates: shared scratch tile over bronze, engraved lettering */
-nav{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px 18px;border-radius:8px;
+nav{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 52px;gap:6px;padding:6px 18px;border-radius:8px;
  background:var(--tile,none) 0 0/180px,linear-gradient(#3a200c,#1f1007);
  box-shadow:inset 0 3px 6px rgba(0,0,0,.75),inset 0 -1px 0 rgba(255,210,150,.15),0 0 0 2px #2a1406,0 0 0 3px rgba(255,205,150,.3),0 3px 6px rgba(0,0,0,.4)}
 nav::before,nav::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;
@@ -66,6 +66,12 @@ nav button{position:relative;height:40px;border:0;border-radius:5px;padding:0 4p
  box-shadow:inset 0 1px 0 rgba(255,220,160,.35),inset 0 -2px 3px rgba(0,0,0,.55),0 0 0 1px rgba(20,8,2,.8),0 2px 3px rgba(0,0,0,.5)}
 nav button::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;
  background:radial-gradient(circle at 35% 30%,#a8573a,#4a1608 70%);box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 -1px 1px rgba(0,0,0,.5)}
+.earb{padding:0 0 0 12px!important;display:grid;place-items:center}
+.earb svg{width:20px;height:20px;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.85)) drop-shadow(0 1px 0 rgba(255,215,160,.18))}
+nav button[aria-pressed=true].earb svg{filter:drop-shadow(0 1px 0 rgba(255,240,200,.5))}
+/* ear mode: the board dims while you listen, so it can't give the answer away */
+.board .n,.board .lb,.board .tr{transition:opacity .35s,fill .12s}
+.board.dim .n:not(.on):not(.t):not(.r):not(.rt){opacity:.35}.board.dim .lb{opacity:.12}.board.dim .tr{opacity:.4}
 nav button[aria-pressed=true]{color:#3a2108;text-shadow:0 1px 0 rgba(255,240,200,.5),0 -1px 0 rgba(60,30,5,.35);
  background:var(--tile,none) 40px 10px/180px,radial-gradient(120% 140% at 40% 25%,#e3c785,#b2853f 55%,#7a5222);
  box-shadow:inset 0 2px 4px rgba(60,30,5,.55),inset 0 -1px 0 rgba(255,240,200,.45),0 0 0 1px rgba(20,8,2,.8)}
@@ -196,6 +202,7 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
   <button data-m="free" aria-pressed="true">Free</button>
   <button data-m="learn" aria-pressed="false">Learn</button>
   <button data-m="decode" aria-pressed="false">Decode</button>
+  <button data-m="ear" class="earb" aria-pressed="false" aria-label="Copy by ear" title="Copy by ear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M7 9.5a5.5 5.5 0 0 1 11 0c0 3.2-2.4 4.2-3.3 5.8-.8 1.4-.9 3.2-2.7 4.2-1.6.9-3.6.2-4.3-1.3"/><path d="M10.2 10a2.3 2.3 0 0 1 4.6 0c0 1.6-1.6 2.1-1.8 3.4"/></svg></button>
  </nav>
  <section class="board"><svg id="svg" viewBox="-18 -6 406 466" preserveAspectRatio="xMidYMid meet" aria-label="Morse tree board"></svg></section>
  <div class="tools">
@@ -328,9 +335,9 @@ const esc=s=>Z(s.replace(/&/g,'&amp;').replace(/</g,'&lt;'));
 const $=id=>document.getElementById(id);
 
 let saved={};try{saved=JSON.parse(localStorage.getItem('morse-pocket')||'{}')}catch(e){}
-const S=Object.assign({mode:'free',text:'',gap:800,sound:1,hint:1,lvl:3,streak:0,best:0,solved:0,set:'abc'},saved);if(!SETS[S.set])S.set='abc';
-let buf='',timer=0,wtimer=0,lastT=0,learn=null,dec=null,ctx=null,playing=0,last='',bad=0;
-const save=()=>{try{localStorage.setItem('morse-pocket',JSON.stringify({gap:S.gap,sound:S.sound,hint:S.hint,lvl:S.lvl,best:S.best,solved:S.solved,mode:S.mode,text:S.text,set:S.set}))}catch(e){}};
+const S=Object.assign({mode:'free',text:'',gap:800,sound:1,hint:1,lvl:3,streak:0,best:0,solved:0,set:'abc',koch:2,kw:[]},saved);if(!Array.isArray(S.kw))S.kw=[];if(!SETS[S.set])S.set='abc';
+let ear=null,buf='',timer=0,wtimer=0,lastT=0,learn=null,dec=null,ctx=null,playing=0,last='',bad=0;
+const save=()=>{try{localStorage.setItem('morse-pocket',JSON.stringify({gap:S.gap,sound:S.sound,hint:S.hint,lvl:S.lvl,best:S.best,solved:S.solved,mode:S.mode,text:S.text,set:S.set,koch:S.koch,kw:S.kw}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({mode:S.mode,text:S.text,streak:S.streak}));
 
 /* board */
@@ -352,7 +359,7 @@ window.claude?.hot?.snapshot?.(()=>({mode:S.mode,text:S.text,streak:S.streak}));
  <circle cx="357" cy="410" r="8" class="n d on"/><text class="lb" x="337" y="410" style="font-size:15px;text-anchor:end;fill:#8a7444;letter-spacing:.06em">DOT</text>
  <rect x="343" y="428" width="28" height="15" rx="2" class="n h on"/><text class="lb" x="337" y="435.5" style="font-size:15px;text-anchor:end;fill:#8a7444;letter-spacing:.06em">DASH</text>`}
 const NODES=[...document.querySelectorAll('#svg [data-c]')];
-const target=()=>S.hint?(S.mode==='learn'?learn:S.mode==='decode'&&dec?dec.w[dec.i]:null):null;
+const target=()=>S.mode==='ear'?(ear&&ear.st==='reveal'?ear.cur:null):S.hint?(S.mode==='learn'?learn:S.mode==='decode'&&dec?dec.w[dec.i]:null):null;
 function paint(){const tg=target();const tc=tg&&M[tg]||'';const cur=buf||last;
  for(const el of NODES){const c=el.dataset.c;let cl='n '+(c.endsWith('.')?'d':'h');
   if(cur&&cur.startsWith(c))cl+=c===cur?' on':' t';
@@ -395,20 +402,21 @@ function playText(t){if(!t)return;const c=ac();const u=U()/1000;let at=c?c.curre
  steps.forEach(([t,p])=>setTimeout(()=>{if(!buf){last=p;paint()}},t));setTimeout(()=>{playing--;if(!buf){last='';paint()}},ms)}
 
 /* input */
-function key(s,snd=1){if(snd)beep(s);clearTimeout(timer);clearTimeout(wtimer);clearTimeout(lastT);last='';
+function key(s,snd=1){if(S.mode==='ear'&&ear&&ear.st==='reveal')return;if(snd)beep(s);clearTimeout(timer);clearTimeout(wtimer);clearTimeout(lastT);last='';
  if(buf.length>=6)buf='';buf+=s;bad=PRE.has(buf)?0:1;if(bad)flash(false,'No letter down that path');else if($('msg').textContent==='No letter down that path')flash(true,'');
  timer=setTimeout(commit,S.gap);paint();drawRead()}
 function commit(){const ch=R[buf]||'?';const p=buf;buf='';bad=0;last=ON.has(p)?p:'';clearTimeout(lastT);lastT=setTimeout(()=>{last='';paint()},S.gap*1.2);
  if(S.mode==='free'){S.text=(S.text+ch).slice(-400);wtimer=setTimeout(()=>{if(S.text&&!S.text.endsWith(' ')){S.text+=' ';drawRead();save()}},S.gap*2.5);save()}
- else if(S.mode==='learn')checkLearn(ch,p);else checkDec(ch,p);
+ else if(S.mode==='learn')checkLearn(ch,p);else if(S.mode==='ear')checkEar(ch,p);else checkDec(ch,p);
  paint();drawRead()}
 function drawRead(){const t=$('txt');const pend=buf?`<span class="p">${esc(R[buf]||'?')}</span>`:'';
  if(S.mode==='free')t.innerHTML=esc(S.text)+pend+((S.text||buf)?'<span class="c"></span>':'');
  else if(S.mode==='learn')t.innerHTML=`${Z(learn)} <span class="p" style="font-size:27px">${S.hint?pretty(M[learn]):''}</span>${buf?' → '+pend:''}`;
+ else if(S.mode==='ear')t.innerHTML=ear.st==='reveal'?`${Z(ear.cur)} <span class="p" style="font-size:27px">${pretty(M[ear.cur])}</span>`:`<span class="p">?</span>${buf?' → '+pend:''}`;
  else{let h='';const w=dec.w;for(let k=0;k<w.length;k++)h+=w[k]===' '?' ':k<dec.i?`<span class="g">${w[k]}</span>`:'_';t.innerHTML=h+(buf?' → '+pend:'')}
  t.scrollLeft=t.scrollWidth}
 function flash(ok,txt){const m=$('msg');m.textContent=txt;m.className='msg '+(ok?'ok':'bad')}
-function score(){$('score').textContent=S.mode==='learn'?`Streak ${S.streak} · best ${S.best} · ${S.set==='num'?'10 numbers':Math.min(26,S.lvl+3)+' letters'+(S.set==='mix'?' + 10 numbers':'')}`:S.mode==='decode'?`Decoded ${S.solved}`:''}
+function score(){$('score').textContent=S.mode==='learn'?`Streak ${S.streak} · best ${S.best} · ${S.set==='num'?'10 numbers':Math.min(26,S.lvl+3)+' letters'+(S.set==='mix'?' + 10 numbers':'')}`:S.mode==='decode'?`Decoded ${S.solved}`:S.mode==='ear'?`${S.koch} letters · ${S.kw.length<10?'warming up':Math.round(100*S.kw.filter(Boolean).length/S.kw.length)+'%'}`:''}
 
 /* learn */
 function newLetter(){const L=ORDER.slice(0,Math.min(26,S.lvl+3));const pool=S.set==='num'?NUMS:S.set==='mix'?L+NUMS:L;let c;do{c=pool[Math.floor(Math.random()*pool.length)]}while(c===learn&&pool.length>1);learn=c;score();drawRead();paint()}
@@ -422,12 +430,35 @@ function skip(){while(dec.w[dec.i]===' ')dec.i++}
 function checkDec(ch,p){if(ch===dec.w[dec.i]){dec.i++;skip();if(dec.i>=dec.w.length){S.solved++;save();score();flash(true,'Message decoded!');setTimeout(newWord,1600)}else flash(true,'Got it')}
  else flash(false,`${ch==='?'?pretty(p):Z(ch)} isn't it. Try again`)}
 
+/* ear (Koch method, Farnsworth timing): letters are sent fast with long gaps; start with K and M,
+   unlock the next letter at 90% over the last 20 tries. The board stays dim until you've answered. */
+const KOCH=[...'KMURESNAPTLWI.JZFOYVG5Q92H38B?47C1D60X'];
+const FU=60;   /* unit for the ear drill: about 20 words a minute, so each letter sounds like one shape */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const earOK=tok=>S.mode==='ear'&&ear&&ear.tok===tok;
+function sendCode(ch,u,show){const p=M[ch];if(!p)return Promise.resolve();const c=ac();let at=c?c.currentTime+.05:0,ms=50;playing++;
+ for(let i=0;i<p.length;i++){const d=p[i]==='.'?u:u*3,pre=p.slice(0,i+1);if(show)setTimeout(()=>{if(!buf){last=pre;paint()}},ms);if(c)tone(at,d/1000);at+=(d+u)/1000;ms+=d+u}
+ return wait(ms).then(()=>{playing--})}
+function board(dim){$('svg').parentElement.classList.toggle('dim',dim)}
+async function earNew(intro){const tok=(ear?.tok||0)+1;const pool=KOCH.slice(0,S.koch),newest=pool[pool.length-1];let c;
+ do{c=Math.random()<.35?newest:pool[Math.floor(Math.random()*pool.length)]}while(ear&&c===ear.cur&&pool.length>1);
+ ear={tok,cur:c,st:'listen'};last='';buf='';bad=0;board(true);score();drawRead();paint();$('msg').textContent='Listen…';$('msg').className='msg';
+ if(intro){ear.st='reveal';board(false);flash(true,`New letter: ${Z(intro)}`);drawRead();ear.cur=intro;paint();await wait(500);await sendCode(intro,FU,true);await wait(600);await sendCode(intro,FU,true);await wait(900);if(!earOK(tok))return;
+  ear.cur=c;ear.st='listen';last='';board(true);drawRead();paint();$('msg').textContent='Listen…';$('msg').className='msg'}
+ await wait(500);if(!earOK(tok))return;await sendCode(c,FU,false);if(!earOK(tok))return;if(ear.st==='listen'){ear.st='answer';if(!buf){$('msg').textContent='Key what you heard';$('msg').className='msg'}}}
+async function reveal(ok,msg){const tok=ear.tok;ear.st='reveal';buf='';clearTimeout(timer);flash(ok,msg);board(false);drawRead();paint();
+ await wait(ok?350:700);if(!earOK(tok))return;last='';paint();await sendCode(ear.cur,FU,true);await wait(900);if(!earOK(tok))return;last='';
+ let intro=null;if(S.kw.length>=20&&S.kw.filter(Boolean).length>=18&&S.koch<KOCH.length){S.koch++;S.kw=[];intro=KOCH[S.koch-1];save()}
+ earNew(intro)}
+function checkEar(ch,p){const ok=ch===ear.cur;S.kw=[...S.kw,ok?1:0].slice(-20);save();score();
+ reveal(ok,ok?`Yes, ${Z(ch)}`:`You keyed ${ch==='?'?pretty(p):Z(ch)} · it was ${Z(ear.cur)}`)}
+
 /* modes */
 function setMode(m){S.mode=m;buf='';last='';bad=0;clearTimeout(timer);clearTimeout(wtimer);$('msg').textContent='';
  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
- const f=m==='free';$('bSpace').disabled=m==='decode';$('bSpace').textContent=m==='learn'?SETS[S.set]:'Space';$('bDel').textContent=f?'Delete':'Skip';
- $('mlabel').textContent={free:'Free type',learn:'Key this one',decode:'Decode the message'}[m];
- if(f){score();drawRead();paint()}else if(m==='learn')newLetter();else newWord();save()}
+ const f=m==='free';if(ear)ear.tok++;board(false);$('bSpace').disabled=false;$('bSpace').textContent=m==='learn'?SETS[S.set]:m==='decode'||m==='ear'?'Repeat':'Space';$('bDel').textContent=f?'Delete':'Skip';
+ $('mlabel').textContent={free:'Free type',learn:'Key this one',decode:'Decode the message',ear:'Copy by ear'}[m];
+ if(f){score();drawRead();paint()}else if(m==='learn')newLetter();else if(m==='ear')earNew();else newWord();save()}
 
 /* sheet */
 $('grid').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890?!.'].map(k=>[k,M[k]]).map(([k,v])=>`<button data-c="${k.replace(/&/g,'&amp;')}">${esc(k)}<span>${pretty(v)}</span></button>`).join('');
@@ -446,11 +477,15 @@ $('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(e.
  k.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();holdEnd()}});
  k.addEventListener('click',e=>e.preventDefault())}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
-$('bSpace').onclick=()=>{if(S.mode==='learn'){const k=Object.keys(SETS);S.set=k[(k.indexOf(S.set)+1)%k.length];$('bSpace').textContent=SETS[S.set];buf='';clearTimeout(timer);flash(true,'Drilling '+SETS[S.set].toLowerCase());save();newLetter();return}if(buf){clearTimeout(timer);commit()}if(S.text&&!S.text.endsWith(' ')){S.text+=' ';drawRead();save()}};
+$('bSpace').onclick=()=>{ac();if(S.mode==='decode'){if(!playing)playText(dec.w);return}
+ if(S.mode==='ear'){if(!playing&&ear&&ear.st!=='reveal')sendCode(ear.cur,FU,false);return}
+ if(S.mode==='learn'){const k=Object.keys(SETS);S.set=k[(k.indexOf(S.set)+1)%k.length];$('bSpace').textContent=SETS[S.set];buf='';clearTimeout(timer);flash(true,'Drilling '+SETS[S.set].toLowerCase());save();newLetter();return}if(buf){clearTimeout(timer);commit()}if(S.text&&!S.text.endsWith(' ')){S.text+=' ';drawRead();save()}};
 $('bDel').onclick=()=>{if(S.mode==='free'){if(buf){buf='';bad=0;clearTimeout(timer)}else{clearTimeout(wtimer);S.text=S.text.slice(0,-1);save()}drawRead();paint()}
  else if(S.mode==='learn'){S.streak=0;flash(false,`${Z(learn)} is ${pretty(M[learn])}`);setTimeout(newLetter,900)}
+ else if(S.mode==='ear'){if(ear&&ear.st!=='reveal'){S.kw=[...S.kw,0].slice(-20);save();score();reveal(false,`It was ${Z(ear.cur)}`)}}
  else{flash(false,`It was ${dec.w}`);setTimeout(newWord,1400)}};
-$('bPlay').onclick=()=>{ac();if(playing)return;playText(S.mode==='free'?S.text.trim():S.mode==='learn'?learn:dec.w)};
+$('bPlay').onclick=()=>{ac();if(playing)return;if(S.mode==='ear'){if(ear&&ear.st!=='reveal'){const tok=ear.tok;ear.st='reveal';board(false);flash(true,'Your letters: '+KOCH.slice(0,S.koch).map(Z).join(' '));(async()=>{for(const c of KOCH.slice(0,S.koch)){if(!earOK(tok))return;ear.cur=c;paint();await sendCode(c,FU,true);await wait(500);last=''}if(earOK(tok))earNew()})()}return}
+ playText(S.mode==='free'?S.text.trim():S.mode==='learn'?learn:dec.w)};
 /* paper rustle: a few filtered noise crinkles plus a soft whoosh */
 function rustle(v=1){const c=ac();if(!c||!S.sound)return;const t0=c.currentTime+.01,len=Math.floor(c.sampleRate*.6);
  const buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
