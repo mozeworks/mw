@@ -31,14 +31,23 @@ body{background:radial-gradient(circle at 50% 30%,#2a1a10,var(--bg));color:var(-
 header{display:flex;align-items:center;justify-content:center;padding-top:6px}
 h1{font:700 21px/1.05 Cinzel,Georgia,serif;margin:0;color:#3b1c08;text-shadow:0 1px 0 rgba(255,220,180,.6);letter-spacing:.06em}
 /* aged metal plates: shared scratch tile over bronze, engraved lettering */
-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;border-radius:10px;
- background:var(--tile,none) 0 0/180px,linear-gradient(#3a200c,#24130a);
- box-shadow:inset 0 3px 6px rgba(0,0,0,.75),inset 0 -1px 0 rgba(255,210,150,.15),0 0 0 2px #2a1406,0 0 0 3px rgba(255,205,150,.3)}
-nav button{height:38px;border:0;border-radius:7px;background:transparent;color:#b9945c;font:700 15px Cinzel,Georgia,serif;letter-spacing:.04em;
- text-shadow:0 -1px 0 rgba(0,0,0,.8),0 1px 0 rgba(255,215,160,.15)}
-nav button[aria-pressed=true]{color:#3a2108;text-shadow:0 1px 0 rgba(255,240,200,.55),0 -1px 0 rgba(60,30,5,.4);
- background:var(--tile,none) 30px 10px/180px,radial-gradient(120% 140% at 40% 20%,#e8cf8e,#b88a45 55%,#7d5524);
- box-shadow:inset 0 1px 0 rgba(255,245,210,.7),inset 0 -2px 3px rgba(60,30,5,.5),0 1px 2px rgba(0,0,0,.6)}
+nav{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px 18px;border-radius:8px;
+ background:var(--tile,none) 0 0/180px,linear-gradient(#3a200c,#1f1007);
+ box-shadow:inset 0 3px 6px rgba(0,0,0,.75),inset 0 -1px 0 rgba(255,210,150,.15),0 0 0 2px #2a1406,0 0 0 3px rgba(255,205,150,.3),0 3px 6px rgba(0,0,0,.4)}
+nav::before,nav::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#f3d9a0,#9c6c30 60%,#3d230b);box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+nav::before{left:6px}nav::after{right:6px}
+nav button{position:relative;height:40px;border:0;border-radius:5px;padding:0 4px 0 14px;color:#c9a466;font:700 14px Cinzel,Georgia,serif;letter-spacing:.03em;
+ text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,215,160,.18);
+ background:var(--tile,none) 20px 0/180px,radial-gradient(130% 120% at 35% 15%,#7e5829,#4f3314 55%,#2c1a09);
+ box-shadow:inset 0 1px 0 rgba(255,220,160,.35),inset 0 -2px 3px rgba(0,0,0,.55),0 0 0 1px rgba(20,8,2,.8),0 2px 3px rgba(0,0,0,.5)}
+nav button::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#a8573a,#4a1608 70%);box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 -1px 1px rgba(0,0,0,.5)}
+nav button[aria-pressed=true]{color:#3a2108;text-shadow:0 1px 0 rgba(255,240,200,.5),0 -1px 0 rgba(60,30,5,.35);
+ background:var(--tile,none) 40px 10px/180px,radial-gradient(120% 140% at 40% 25%,#e3c785,#b2853f 55%,#7a5222);
+ box-shadow:inset 0 2px 4px rgba(60,30,5,.55),inset 0 -1px 0 rgba(255,240,200,.45),0 0 0 1px rgba(20,8,2,.8)}
+nav button[aria-pressed=true]::before{background:radial-gradient(circle at 35% 30%,#fff2c0,#ffb030 45%,#b8560a);
+ box-shadow:0 0 0 1px rgba(60,25,0,.6),0 0 8px 2px rgba(255,170,40,.75)}
 /* readout: foxed paper under old glass, set in a worn brass bezel */
 .read{position:relative;border-radius:12px;padding:8px 12px;color:#2b1a0c;margin:0 2px;border:6px solid transparent;font-family:"Courier Prime",Courier,monospace;
  background:var(--paper,none) 0 0/220px padding-box,radial-gradient(140% 130% at 45% 35%,#ecd8a8,#dcbf84 60%,#b08a4e 100%) padding-box,
