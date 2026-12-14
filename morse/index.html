@@ -183,14 +183,7 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
 .note{color:#5e3d1c;font:italic 15px/1.45 "Courier Prime",monospace;margin:14px 0 0}
 @media(max-height:680px){h1{font-size:17px;padding:5px 20px 4px}nav button{height:34px}.txt{font-size:35px;line-height:40px;height:40px}.tools button{height:40px}}
 /* shorter phones (e.g. iPhone 13 with Safari's toolbar): give the height to the LED board */
-/* short screens: the four tool buttons move up beside the key (two each side) so their row goes to the LED screen */
 .ctl{display:contents}
-@media(max-height:760px){.ctl{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto;gap:12px 24px;align-items:center;
-  padding:16px 0 max(34px,calc(env(safe-area-inset-bottom) + 26px))}
- .scr.bl{bottom:max(10px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left))}.scr.br{bottom:max(10px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}
- .ctl .tools,.ctl .pad{display:contents}.ctl .stamp{display:none}
- .ctl .key{grid-column:2;grid-row:1/3}
- #bSpace{grid-column:1;grid-row:1}#bDel{grid-column:1;grid-row:2}#bPlay{grid-column:3;grid-row:1}#bChart{grid-column:3;grid-row:2}}
 @media(max-height:760px){.dev{gap:6px}.read{padding:4px 12px;border-width:5px}
  .pad{padding:18px 0 max(30px,calc(env(safe-area-inset-bottom) + 22px))}.key{width:84px;height:84px}}
 @media(max-height:680px){nav{padding:4px 18px}nav button{height:32px}.tools button{height:38px}.msg{height:17px;line-height:17px;font-size:13px}.st{height:16px;line-height:16px}}
