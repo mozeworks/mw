@@ -18,11 +18,17 @@ body{background:radial-gradient(circle at 50% 30%,#2a1a10,var(--bg));color:var(-
  padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));
  background:var(--wear,none) 0 0/100% 100% no-repeat,linear-gradient(135deg,#d6a065 0%,#b0703c 28%,#cf9157 48%,#7c4620 78%,#9a5a2e 100%);
  box-shadow:inset 0 0 0 3px #5a2c12,inset 0 0 0 6px #e8b27f,inset 0 0 40px rgba(60,20,0,.55)}
-.dev::before,.dev::after{content:"";position:absolute;top:max(14px,env(safe-area-inset-top));width:12px;height:12px;border-radius:50%;
- background:radial-gradient(circle at 35% 30%,#ffe1b0,#a85f2e 55%,#4a220c);box-shadow:0 1px 1px rgba(0,0,0,.5)}
-.dev::before{left:16px}.dev::after{right:16px}
+.scr{position:absolute;width:15px;height:15px;border-radius:50%;z-index:1;pointer-events:none;
+ background:radial-gradient(circle at 38% 32%,#fff0c8,#d7a865 35%,#8d5a26 75%,#4a2a0e);
+ box-shadow:0 0 0 2px rgba(40,18,4,.55),0 0 0 3px rgba(255,214,160,.35),1px 2px 3px rgba(0,0,0,.5)}
+.scr::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:2.5px;margin-top:-1.25px;border-radius:1px;
+ background:#2e1606;box-shadow:0 1px 0 rgba(255,230,190,.55);transform:rotate(var(--a))}
+.scr.tl{top:max(16px,calc(env(safe-area-inset-top) + 4px));left:max(22px,calc(env(safe-area-inset-left) + 8px))}
+.scr.tr{top:max(16px,calc(env(safe-area-inset-top) + 4px));right:max(22px,calc(env(safe-area-inset-right) + 8px))}
+.scr.bl{bottom:max(22px,calc(env(safe-area-inset-bottom) + 8px));left:max(22px,calc(env(safe-area-inset-left) + 8px))}
+.scr.br{bottom:max(22px,calc(env(safe-area-inset-bottom) + 8px));right:max(22px,calc(env(safe-area-inset-right) + 8px))}
 @media(min-width:521px){.dev{border-radius:34px;height:calc(100% - 32px);margin-top:16px}}
-header{display:flex;align-items:center;justify-content:center;padding-top:2px}
+header{display:flex;align-items:center;justify-content:center;padding-top:6px}
 h1{font:700 21px/1.05 Cinzel,Georgia,serif;margin:0;color:#3b1c08;text-shadow:0 1px 0 rgba(255,220,180,.6);letter-spacing:.06em}
 nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;
  background:linear-gradient(#5a2c12,#3d1d0a);box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 1px 0 rgba(255,220,180,.5)}
@@ -80,6 +86,7 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
 </head>
 <body>
 <main class="dev">
+ <i class="scr tl" style="--a:28deg"></i><i class="scr tr" style="--a:-61deg"></i><i class="scr bl" style="--a:83deg"></i><i class="scr br" style="--a:-12deg"></i>
  <header><h1>Morse Code</h1></header>
  <section class="read" aria-live="polite">
   <div class="st"><span id="mlabel">Free type</span><span id="score"></span></div>
