@@ -183,6 +183,14 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
 .note{color:#5e3d1c;font:italic 15px/1.45 "Courier Prime",monospace;margin:14px 0 0}
 @media(max-height:680px){h1{font-size:17px;padding:5px 20px 4px}nav button{height:34px}.txt{font-size:35px;line-height:40px;height:40px}.tools button{height:40px}}
 /* shorter phones (e.g. iPhone 13 with Safari's toolbar): give the height to the LED board */
+/* short screens: the four tool buttons move up beside the key (two each side) so their row goes to the LED screen */
+.ctl{display:contents}
+@media(max-height:760px){.ctl{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto;gap:12px 24px;align-items:center;
+  padding:16px 0 max(34px,calc(env(safe-area-inset-bottom) + 26px))}
+ .scr.bl{bottom:max(10px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left))}.scr.br{bottom:max(10px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}
+ .ctl .tools,.ctl .pad{display:contents}.ctl .stamp{display:none}
+ .ctl .key{grid-column:2;grid-row:1/3}
+ #bSpace{grid-column:1;grid-row:1}#bDel{grid-column:1;grid-row:2}#bPlay{grid-column:3;grid-row:1}#bChart{grid-column:3;grid-row:2}}
 @media(max-height:760px){.dev{gap:6px}.read{padding:4px 12px;border-width:5px}
  .pad{padding:18px 0 max(30px,calc(env(safe-area-inset-bottom) + 22px))}.key{width:84px;height:84px}}
 @media(max-height:680px){nav{padding:4px 18px}nav button{height:32px}.tools button{height:38px}.msg{height:17px;line-height:17px;font-size:13px}.st{height:16px;line-height:16px}}
@@ -205,6 +213,7 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
   <button data-m="ear" class="earb" aria-pressed="false" aria-label="Copy by ear" title="Copy by ear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M7 9.5a5.5 5.5 0 0 1 11 0c0 3.2-2.4 4.2-3.3 5.8-.8 1.4-.9 3.2-2.7 4.2-1.6.9-3.6.2-4.3-1.3"/><path d="M10.2 10a2.3 2.3 0 0 1 4.6 0c0 1.6-1.6 2.1-1.8 3.4"/></svg></button>
  </nav>
  <section class="board"><svg id="svg" viewBox="-18 -6 406 466" preserveAspectRatio="xMidYMid meet" aria-label="Morse tree board"></svg></section>
+ <div class="ctl">
  <div class="tools">
   <button id="bSpace">Space</button>
   <button id="bDel">Delete</button>
@@ -218,6 +227,7 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
    <circle cx="20" cy="33" r="1.8" fill="currentColor"/><path d="M8 17 l3 2 -2 1 3 2 M32 17 l-3 2 2 1 -3 2"/></svg></div>
   <button class="key" id="key" aria-label="Morse key: tap for dot, hold for dash"></button>
   <div class="stamp r" aria-hidden="true">PROPERTY OF<br>COPPERBELL<br>TELEGRAPH CO.<br>Nº 1867</div>
+ </div>
  </div>
 </main>
 
