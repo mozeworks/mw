@@ -108,7 +108,7 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
   <button data-g="1200">Slow</button><button data-g="800">Normal</button><button data-g="500">Fast</button></div>
  <div class="row"><label>Sound</label><button data-s="1">On</button><button data-s="0">Off</button></div>
  <div class="row"><label>Ring the target in gold in Learn and Decode</label><button data-h="1">Show</button><button data-h="0">Hide</button></div>
- <p class="note">On the board a dot steps to a round light, a dash to a bar. Dots light green, dashes light red, the target gets a gold ring, and the start light turns orange at a dead end. Tap a letter here to hear it. Tap the big key for a dot; hold it until it glows red for a dash. The hold time follows the speed setting. Keyboard: hold J (or tap . and -), space, backspace.</p>
+ <p class="note">On the board a dot steps to a round light, a dash to a bar. Dots light green, dashes light red, the target gets a gold ring, and the start light turns orange at a dead end. Tap a letter here to hear it. In Learn mode the first button switches the drill between letters, numbers and a mix. Tap the big key for a dot; hold it until it glows red for a dash. The hold time follows the speed setting. Keyboard: hold J (or tap . and -), space, backspace.</p>
 </div></div>
 
 <script>
@@ -127,16 +127,17 @@ D:[155,310,19,0],X:[108,310,-23,0],B:[155,362,-19,0],'6':[155,410,19,0],W:[217,3
 const CODE=k=>BL[k]?k:M[k];
 const ON=new Set(Object.keys(P).map(CODE));
 const ROOT=[185,40];
-const ORDER='ETAINMSODRUKGWHLFCPBYVXQZJ1234567890';
+const ORDER='ETAINMSODRUKGWHLFCPBYVXQZJ',NUMS='1234567890';
+const SETS={abc:'Letters',num:'Numbers',mix:'Mix'};
 const WORDS=['SOS','HELLO','MORSE','CODE','RADIO','SIGNAL','PING','STAR','HI','LOVE','SPARK','BEEP','ROGER','OVER','QUIZ','DOT','DASH','WAVE','MOON','GEAR','STEAM','BRASS','CODE IS FUN','HELLO WORLD','SEND HELP','I SEE YOU','NICE WORK','FULL STEAM'];
 const pretty=p=>p.replace(/\./g,'·').replace(/-/g,'—');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const $=id=>document.getElementById(id);
 
 let saved={};try{saved=JSON.parse(localStorage.getItem('morse-pocket')||'{}')}catch(e){}
-const S=Object.assign({mode:'free',text:'',gap:800,sound:1,hint:1,lvl:3,streak:0,best:0,solved:0},saved);
+const S=Object.assign({mode:'free',text:'',gap:800,sound:1,hint:1,lvl:3,streak:0,best:0,solved:0,set:'abc'},saved);if(!SETS[S.set])S.set='abc';
 let buf='',timer=0,wtimer=0,lastT=0,learn=null,dec=null,ctx=null,playing=0,last='',bad=0;
-const save=()=>{try{localStorage.setItem('morse-pocket',JSON.stringify({gap:S.gap,sound:S.sound,hint:S.hint,lvl:S.lvl,best:S.best,solved:S.solved,mode:S.mode,text:S.text}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('morse-pocket',JSON.stringify({gap:S.gap,sound:S.sound,hint:S.hint,lvl:S.lvl,best:S.best,solved:S.solved,mode:S.mode,text:S.text,set:S.set}))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>({mode:S.mode,text:S.text,streak:S.streak}));
 
 /* board */
@@ -202,11 +203,11 @@ function drawRead(){const t=$('txt');const pend=buf?`<span class="p">${esc(R[buf
  else{let h='';const w=dec.w;for(let k=0;k<w.length;k++)h+=w[k]===' '?' ':k<dec.i?`<span class="g">${w[k]}</span>`:'_';t.innerHTML=h+(buf?' → '+pend:'')}
  t.scrollLeft=t.scrollWidth}
 function flash(ok,txt){const m=$('msg');m.textContent=txt;m.className='msg '+(ok?'ok':'bad')}
-function score(){$('score').textContent=S.mode==='learn'?`Streak ${S.streak} · best ${S.best} · ${Math.min(36,S.lvl+3)} letters`:S.mode==='decode'?`Decoded ${S.solved}`:''}
+function score(){$('score').textContent=S.mode==='learn'?`Streak ${S.streak} · best ${S.best} · ${S.set==='num'?'10 numbers':Math.min(26,S.lvl+3)+' letters'+(S.set==='mix'?' + 10 numbers':'')}`:S.mode==='decode'?`Decoded ${S.solved}`:''}
 
 /* learn */
-function newLetter(){const pool=ORDER.slice(0,Math.min(36,S.lvl+3));let c;do{c=pool[Math.floor(Math.random()*pool.length)]}while(c===learn&&pool.length>1);learn=c;score();drawRead();paint()}
-function checkLearn(ch,p){if(ch===learn){S.streak++;S.best=Math.max(S.best,S.streak);if(S.streak%5===0&&S.lvl<33)S.lvl++;flash(true,'Correct!');save();setTimeout(newLetter,450)}
+function newLetter(){const L=ORDER.slice(0,Math.min(26,S.lvl+3));const pool=S.set==='num'?NUMS:S.set==='mix'?L+NUMS:L;let c;do{c=pool[Math.floor(Math.random()*pool.length)]}while(c===learn&&pool.length>1);learn=c;score();drawRead();paint()}
+function checkLearn(ch,p){if(ch===learn){S.streak++;S.best=Math.max(S.best,S.streak);if(S.streak%5===0&&S.lvl<23)S.lvl++;flash(true,'Correct!');save();setTimeout(newLetter,450)}
  else{S.streak=0;flash(false,`That was ${ch==='?'?pretty(p):ch}. ${learn} is ${pretty(M[learn])}`);score()}}
 
 /* decode */
@@ -219,8 +220,8 @@ function checkDec(ch,p){if(ch===dec.w[dec.i]){dec.i++;skip();if(dec.i>=dec.w.len
 /* modes */
 function setMode(m){S.mode=m;buf='';last='';bad=0;clearTimeout(timer);clearTimeout(wtimer);$('msg').textContent='';
  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
- const f=m==='free';$('bSpace').disabled=!f;$('bDel').textContent=f?'Delete':'Skip';
- $('mlabel').textContent={free:'Free type',learn:'Key this letter',decode:'Decode the message'}[m];
+ const f=m==='free';$('bSpace').disabled=m==='decode';$('bSpace').textContent=m==='learn'?SETS[S.set]:'Space';$('bDel').textContent=f?'Delete':'Skip';
+ $('mlabel').textContent={free:'Free type',learn:'Key this one',decode:'Decode the message'}[m];
  if(f){score();drawRead();paint()}else if(m==='learn')newLetter();else newWord();save()}
 
 /* sheet */
@@ -239,7 +240,7 @@ $('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(e.
  k.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();holdEnd()}});
  k.addEventListener('click',e=>e.preventDefault())}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
-$('bSpace').onclick=()=>{if(buf){clearTimeout(timer);commit()}if(S.text&&!S.text.endsWith(' ')){S.text+=' ';drawRead();save()}};
+$('bSpace').onclick=()=>{if(S.mode==='learn'){const k=Object.keys(SETS);S.set=k[(k.indexOf(S.set)+1)%k.length];$('bSpace').textContent=SETS[S.set];buf='';clearTimeout(timer);flash(true,'Drilling '+SETS[S.set].toLowerCase());save();newLetter();return}if(buf){clearTimeout(timer);commit()}if(S.text&&!S.text.endsWith(' ')){S.text+=' ';drawRead();save()}};
 $('bDel').onclick=()=>{if(S.mode==='free'){if(buf){buf='';bad=0;clearTimeout(timer)}else{clearTimeout(wtimer);S.text=S.text.slice(0,-1);save()}drawRead();paint()}
  else if(S.mode==='learn'){S.streak=0;flash(false,`${learn} is ${pretty(M[learn])}`);setTimeout(newLetter,900)}
  else{flash(false,`It was ${dec.w}`);setTimeout(newWord,1400)}};
