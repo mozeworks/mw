@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Morse pocket trainer</title>
-<meta name="claude:search" content="A copper steampunk Morse code trainer for phones, built around a lit tree board where dots step right and dashes step down or left. Tap the brass dot key in the bottom-left corner and the dash key in the bottom-right; round dot lights glow green and dash bars glow red as you trace your path to a letter, and gold rings mark targets. A readout at the top shows the decoded text as you type, with free typing, a letter drill and a decode-the-message challenge.">
+<meta name="claude:search" content="A copper steampunk Morse code trainer for phones, built around a lit tree board where dots step right and dashes step down or left. Tap the single concave brass key at the bottom center for a dot or hold it for a dash; round dot lights glow green and dash bars glow red as you trace your path to a letter, and gold rings mark targets. A readout at the top shows the decoded text as you type, with free typing, a letter drill and a decode-the-message challenge.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Courier+Prime:wght@700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ nav button[aria-pressed=true]{background:linear-gradient(#f2d389,#b8873a);color:
 .st{display:flex;justify-content:space-between;gap:8px;font:600 13px Inter,sans-serif;color:#7a5530}
 .txt{font-size:30px;font-weight:700;line-height:1.25;min-height:38px;white-space:nowrap;overflow:hidden;letter-spacing:.06em}
 .txt .p{color:#a8885f}.txt .g{color:#1f7a3c}.txt .c{display:inline-block;width:.5em;border-bottom:3px solid var(--ink);animation:bl 1s steps(1) infinite}
-.txt:empty::before{content:"Tap dot or dash to begin";font:500 16px Inter,sans-serif;color:#9a7a55;letter-spacing:0}
+.txt:empty::before{content:"Tap the key for a dot, hold it for a dash";font:500 16px Inter,sans-serif;color:#9a7a55;letter-spacing:0}
 @keyframes bl{50%{opacity:0}}
 .msg{font:600 14px Inter,sans-serif;min-height:19px;color:#7a5530}.msg.ok{color:#1f7a3c}.msg.bad{color:#b3261e}
 .board{flex:1 1 auto;min-height:0;display:grid;place-items:center;padding:6px;border-radius:16px;
@@ -43,19 +43,13 @@ nav button[aria-pressed=true]{background:linear-gradient(#f2d389,#b8873a);color:
 .tools button{height:44px;border:0;border-radius:10px;color:#f3dcb4;font:600 14px Inter,sans-serif;
  background:linear-gradient(#5d2e12,#3a1a08);box-shadow:inset 0 1px 0 rgba(255,200,150,.35),0 2px 0 #2a1205}
 .tools button:disabled{opacity:.4}
-.pad{flex:none;height:calc(min(34vw,160px) + 26px + env(safe-area-inset-bottom))}
-.key{position:fixed;bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));width:min(34vw,160px);aspect-ratio:1;border-radius:50%;border:0;
- background:radial-gradient(circle at 38% 30%,#fff1c4,#e1b864 28%,#a57324 62%,#5e3c0f 100%);color:#3a2408;
- box-shadow:0 0 0 6px #6b3416,0 0 0 9px #d9925c,0 9px 0 6px #3e1c08,0 14px 22px rgba(0,0,0,.55);display:grid;place-items:center;touch-action:none}
-.key.down{transform:translateY(6px);box-shadow:0 0 0 6px #6b3416,0 0 0 9px #d9925c,0 3px 0 6px #3e1c08,0 5px 10px rgba(0,0,0,.5)}
-#dot{left:max(24px,calc(env(safe-area-inset-left) + 12px))}#dash{right:max(24px,calc(env(safe-area-inset-right) + 12px))}
-@media(min-width:521px){#dot{left:calc(50% - 260px + 30px)}#dash{right:calc(50% - 260px + 30px)}}
-.key b{display:block;border:2px solid #3a2408}
-#dot b{background:radial-gradient(circle at 40% 35%,#d4ffe0,#2fd765 55%,#137a37);box-shadow:0 0 10px rgba(93,255,138,.55)}
-#dash b{background:linear-gradient(#ffb3a8,#ff3b2f 50%,#a3170f);box-shadow:0 0 10px rgba(255,59,47,.55)}
-#dot.down b{box-shadow:0 0 22px 6px rgba(93,255,138,.9)}#dash.down b{box-shadow:0 0 22px 6px rgba(255,59,47,.9)}
-#dot b{width:22%;aspect-ratio:1;border-radius:50%}#dash b{width:54%;height:14%;border-radius:6px}
-.key small{position:absolute;bottom:17%;font:700 12px Cinzel,serif;color:#4a2c0a;letter-spacing:.08em}
+.pad{flex:none;display:grid;place-items:center;padding:14px 0 max(18px,calc(env(safe-area-inset-bottom) + 8px))}
+.key{--gl:transparent;width:min(46vw,200px);aspect-ratio:1;border-radius:50%;border:0;touch-action:none;transition:transform .06s,box-shadow .06s;
+ background:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 55%,rgba(60,30,5,.35) 100%),linear-gradient(165deg,#6e4612 0%,#b8873a 38%,#e9c97f 78%,#fff0c2 100%);
+ box-shadow:inset 0 14px 22px rgba(40,18,2,.6),inset 0 -8px 14px rgba(255,240,200,.55),0 0 0 9px #6b3416,0 0 0 12px #e3a06a,0 0 0 14px #5a2c12,0 10px 18px 14px rgba(0,0,0,.35),0 0 30px 18px var(--gl)}
+.key.down{--gl:rgba(93,255,138,.55);transform:scale(.965);
+ box-shadow:inset 0 22px 30px rgba(40,18,2,.78),inset 0 -4px 10px rgba(255,240,200,.35),0 0 0 9px #6b3416,0 0 0 12px #e3a06a,0 0 0 14px #5a2c12,0 6px 12px 14px rgba(0,0,0,.35),0 0 30px 18px var(--gl)}
+.key.long{--gl:rgba(255,59,47,.6)}
 button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
 .tr{stroke:var(--trace);stroke-width:2.4;fill:none;stroke-linecap:round}
 .n{fill:var(--off);stroke:#4b4a2c;stroke-width:1.5;transition:fill .12s}
@@ -103,19 +97,17 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
   <button id="bPlay">Play</button>
   <button id="bChart">Chart</button>
  </div>
- <div class="pad"></div>
- <button class="key" id="dot" aria-label="Dot"><b></b><small>DOT</small></button>
- <button class="key" id="dash" aria-label="Dash"><b></b><small>DASH</small></button>
+ <div class="pad"><button class="key" id="key" aria-label="Morse key: tap for dot, hold for dash"></button></div>
 </main>
 
 <div class="sheet" id="sheet"><div class="card" role="dialog" aria-label="Morse chart and settings">
  <h2>Morse chart <button id="bClose">Done</button></h2>
  <div class="grid" id="grid"></div>
- <div class="row"><label>Letter gap (pause that ends a letter)</label>
+ <div class="row"><label>Speed (how long a dash hold and a letter pause last)</label>
   <button data-g="1200">Slow</button><button data-g="800">Normal</button><button data-g="500">Fast</button></div>
  <div class="row"><label>Sound</label><button data-s="1">On</button><button data-s="0">Off</button></div>
  <div class="row"><label>Ring the target in gold in Learn and Decode</label><button data-h="1">Show</button><button data-h="0">Hide</button></div>
- <p class="note">On the board a dot steps to a round light, a dash to a bar. Dots light green, dashes light red, the target gets a gold ring, and the start light turns orange at a dead end. Tap a letter here to hear it. Keys: . or J for dot, - or K for dash, space, backspace.</p>
+ <p class="note">On the board a dot steps to a round light, a dash to a bar. Dots light green, dashes light red, the target gets a gold ring, and the start light turns orange at a dead end. Tap a letter here to hear it. Tap the big key for a dot; hold it until it glows red for a dash. The hold time follows the speed setting. Keyboard: hold J (or tap . and -), space, backspace.</p>
 </div></div>
 
 <script>
@@ -174,6 +166,15 @@ function tone(t0,dur){const c=ac();if(!c||!S.sound)return;const o=c.createOscill
  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.006);g.gain.setValueAtTime(.35,t0+dur-.008);g.gain.linearRampToValueAtTime(0,t0+dur);
  o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+dur+.02)}
 function beep(s){const d=s==='.'?U():U()*3;const c=ac();if(c)tone(c.currentTime+.005,d/1000);try{navigator.vibrate&&navigator.vibrate(s==='.'?20:60)}catch(e){}}
+let held=null;
+const TH=()=>Math.max(150,Math.min(300,S.gap/4));
+function holdStart(){const c=ac();clearTimeout(timer);clearTimeout(wtimer);held={t:performance.now()};
+ if(c&&S.sound){const o=c.createOscillator(),g=c.createGain();o.frequency.value=620;g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.35,c.currentTime+.006);o.connect(g).connect(c.destination);o.start();held.o=o;held.g=g}
+ const k=$('key');k.classList.add('down');held.lt=setTimeout(()=>{k.classList.add('long');try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}},TH());
+ try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
+function holdEnd(){if(!held)return;const h=held;held=null;clearTimeout(h.lt);const k=$('key');k.classList.remove('down','long');
+ if(h.o){const t=ctx.currentTime;h.g.gain.cancelScheduledValues(t);h.g.gain.setValueAtTime(h.g.gain.value,t);h.g.gain.linearRampToValueAtTime(0,t+.008);h.o.stop(t+.02)}
+ key(performance.now()-h.t<TH()?'.':'-',0)}
 function playText(t){if(!t)return;const c=ac();const u=U()/1000;let at=c?c.currentTime+.1:0,ms=100;playing++;
  const steps=[];for(const w of t.split(' ')){for(const ch of w){const p=M[ch];if(!p)continue;let pre='';
    for(const s of p){pre+=s;const d=s==='.'?u:u*3;steps.push([ms,pre]);if(c)tone(at,d);at+=d+u;ms+=(d+u)*1000}
@@ -181,7 +182,7 @@ function playText(t){if(!t)return;const c=ac();const u=U()/1000;let at=c?c.curre
  steps.forEach(([t,p])=>setTimeout(()=>{if(!buf){last=p;paint()}},t));setTimeout(()=>{playing--;if(!buf){last='';paint()}},ms)}
 
 /* input */
-function key(s){beep(s);clearTimeout(timer);clearTimeout(wtimer);clearTimeout(lastT);last='';
+function key(s,snd=1){if(snd)beep(s);clearTimeout(timer);clearTimeout(wtimer);clearTimeout(lastT);last='';
  if(buf.length>=6)buf='';buf+=s;bad=PRE.has(buf)?0:1;if(bad)flash(false,'No letter down that path');else if($('msg').textContent==='No letter down that path')flash(true,'');
  timer=setTimeout(commit,S.gap);paint();drawRead()}
 function commit(){const ch=R[buf]||'?';const p=buf;buf='';bad=0;last=P[ch]?p:'';clearTimeout(lastT);lastT=setTimeout(()=>{last='';paint()},S.gap*1.2);
@@ -224,10 +225,12 @@ $('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(e.
  if(!b)return;if(b.dataset.c)playText(b.dataset.c);if(b.dataset.g)S.gap=+b.dataset.g;if(b.dataset.s)S.sound=+b.dataset.s;if(b.dataset.h)S.hint=+b.dataset.h;drawSet();save()});
 
 /* wiring */
-const press=(el,s)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();el.classList.add('down');key(s)});
- ['pointerup','pointerleave','pointercancel'].forEach(t=>el.addEventListener(t,()=>el.classList.remove('down')));
- el.addEventListener('click',e=>{if(e.detail===0)key(s)});el.addEventListener('contextmenu',e=>e.preventDefault())};
-press($('dot'),'.');press($('dash'),'-');
+{const k=$('key');k.addEventListener('pointerdown',e=>{e.preventDefault();try{k.setPointerCapture(e.pointerId)}catch(x){}holdStart()});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>k.addEventListener(t,holdEnd));
+ k.addEventListener('contextmenu',e=>e.preventDefault());
+ k.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();e.stopPropagation();holdStart()}});
+ k.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();holdEnd()}});
+ k.addEventListener('click',e=>e.preventDefault())}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
 $('bSpace').onclick=()=>{if(buf){clearTimeout(timer);commit()}if(S.text&&!S.text.endsWith(' ')){S.text+=' ';drawRead();save()}};
 $('bDel').onclick=()=>{if(S.mode==='free'){if(buf){buf='';bad=0;clearTimeout(timer)}else{clearTimeout(wtimer);S.text=S.text.slice(0,-1);save()}drawRead();paint()}
@@ -236,8 +239,9 @@ $('bDel').onclick=()=>{if(S.mode==='free'){if(buf){buf='';bad=0;clearTimeout(tim
 $('bPlay').onclick=()=>{ac();if(playing)return;playText(S.mode==='free'?S.text.trim():S.mode==='learn'?learn:dec.w)};
 $('bChart').onclick=()=>{drawSet();$('sheet').classList.add('open')};
 document.addEventListener('keydown',e=>{if($('sheet').classList.contains('open')){if(e.key==='Escape')$('bClose').click();return}
- if(e.repeat)return;const k=e.key.toLowerCase();if(k==='.'||k==='j'){e.preventDefault();key('.')}else if(k==='-'||k==='k'){e.preventDefault();key('-')}
+ if(e.repeat||e.target.id==='key')return;const k=e.key.toLowerCase();if(k==='j'){e.preventDefault();holdStart()}else if(k==='.'){e.preventDefault();key('.')}else if(k==='-'){e.preventDefault();key('-')}
  else if(k===' '){e.preventDefault();$('bSpace').click()}else if(k==='backspace'){e.preventDefault();$('bDel').click()}});
+document.addEventListener('keyup',e=>{if(e.key.toLowerCase()==='j')holdEnd()});
 
 const start=d=>{if(d&&d.text!=null){S.text=d.text;S.streak=d.streak||0;S.mode=d.mode||S.mode}setMode(S.mode)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
